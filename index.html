@@ -1,28 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>S*****O — ANNUNCIO UFFICIALE</title>
-<meta name="description" content="L'annuncio ufficiale di un nuovo progetto musicale.">
+<title>M4NU — THE TRILOGY</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
 <style>
-
 :root {
     --bg: #050505;
-    --surface: #0e0e0e;
-    --border: rgba(255,255,255,0.15);
     --text: #f2f2f2;
-    --muted: #888888;
-    --accent: #e50914;
+    --muted: #888;
+    --red: #e50914;
+    --border: rgba(255,255,255,.15);
 }
 
 * {
@@ -31,265 +25,19 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     background: var(--bg);
     color: var(--text);
     font-family: 'Space Mono', monospace;
+    min-height: 100vh;
     overflow-x: hidden;
-    isolation: isolate;
 }
 
-/* =========================
-   ANIMAZIONI
-========================= */
-
-@keyframes flicker {
-    0%, 18%, 22%, 25%, 53%, 57%, 100% {
-        opacity: 1;
-        text-shadow: 0 0 8px rgba(255,255,255,0.15);
-    }
-
-    20%, 24%, 55% {
-        opacity: 0.65;
-        text-shadow: none;
-    }
+[hidden] {
+    display: none !important;
 }
 
-@keyframes redFlicker {
-    0%, 18%, 22%, 25%, 53%, 57%, 100% {
-        opacity: 1;
-        text-shadow:
-            0 0 8px rgba(229,9,20,0.8),
-            0 0 20px rgba(229,9,20,0.4);
-    }
-
-    20%, 24%, 55% {
-        opacity: 0.55;
-        text-shadow: none;
-    }
-}
-
-@keyframes subtleBlink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.72; }
-}
-
-.password-title {
-    transform: translateX(-85px);
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.5rem, 9vw, 4rem);
-    letter-spacing: -2px;
-    line-height: 1;
-    margin: 0 auto 18px;
-    width: 100%;
-    text-align: center;
-}
-
-.password-eyebrow,
-.eyebrow,
-.artist-name,
-.release-month {
-    animation: redFlicker 4s infinite;
-}
-
-.password-brand,
-.brand {
-    animation: subtleBlink 3s infinite;
-}
-
-.password-description,
-.section-description,
-.release-date {
-    animation: subtleBlink 4s infinite;
-}
-
-/* =========================
-   SCHERMATA PASSWORD
-========================= */
-
-#password-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: #050505;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-}
-
-#password-screen.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.password-container {
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.password-brand {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: 5px;
-    margin-bottom: 65px;
-}
-
-.password-brand span {
-    color: var(--accent);
-}
-
-.password-eyebrow {
-    color: var(--accent);
-    font-size: 0.7rem;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-}
-
-.password-title {
-    width: 100%;
-    display: block;
-    text-align: center;
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.5rem, 9vw, 4rem);
-    letter-spacing: -2px;
-    line-height: 1;
-    margin: 0 0 18px;
-    padding: 0;
-}
-
-.password-description {
-    color: var(--muted);
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    line-height: 2;
-    margin-bottom: 40px;
-}
-
-.password-form {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-#password-input {
-    width: 100%;
-    padding: 19px;
-    background: #0c0c0c;
-    border: 1px solid rgba(255,255,255,0.2);
-    outline: none;
-    color: white;
-    font-family: 'Space Mono', monospace;
-    font-size: 1.5rem;
-    letter-spacing: 12px;
-    text-align: center;
-    transition: border 0.3s, box-shadow 0.3s;
-}
-
-#password-input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 20px rgba(229,9,20,0.2);
-}
-
-#password-input::placeholder {
-    color: #444;
-    letter-spacing: 8px;
-}
-
-#password-submit {
-    padding: 18px;
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    color: white;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 4px;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-#password-submit:hover {
-    background: transparent;
-    box-shadow: 0 0 25px rgba(229,9,20,0.3);
-}
-
-#password-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-#password-error {
-    color: var(--accent);
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    min-height: 20px;
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
-#password-error.visible {
-    opacity: 1;
-    animation: redFlicker 0.8s infinite;
-}
-
-.password-footer {
-    margin-top: 70px;
-    color: #444;
-    font-size: 0.6rem;
-    letter-spacing: 3px;
-}
-
-/* ERRORE PASSWORD */
-
-@keyframes passwordShake {
-    0%, 100% { transform: translateX(0); }
-    15%, 45%, 75% { transform: translateX(-9px); }
-    30%, 60%, 90% { transform: translateX(9px); }
-}
-
-#password-screen.error .password-container {
-    animation: passwordShake 0.45s ease;
-}
-
-#password-screen.error #password-input {
-    border-color: var(--accent);
-    box-shadow: 0 0 25px rgba(229,9,20,0.6);
-}
-
-#password-screen.error .password-title {
-    color: var(--accent);
-}
-
-/* ACCESSO RIUSCITO */
-
-@keyframes accessSuccess {
-    0% { opacity: 1; filter: brightness(1); }
-    50% { opacity: 1; filter: brightness(2); }
-    100% { opacity: 0; filter: brightness(1); }
-}
-
-#password-screen.success {
-    animation: accessSuccess 0.8s ease forwards;
-}
-
-/* =========================
-   VIDEO DI SFONDO
-========================= */
+/* VIDEO DI SFONDO */
 
 #background-video {
     position: fixed;
@@ -297,572 +45,539 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: .40;
     z-index: -2;
-    opacity: 0.65;
-    pointer-events: none;
 }
 
-.background-overlay {
+body::before {
+    content: "";
     position: fixed;
     inset: 0;
+    background: rgba(0,0,0,.45);
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,0.55),
-        rgba(0,0,0,0.35) 50%,
-        rgba(0,0,0,0.75)
-    );
 }
 
-/* =========================
-   COUNTDOWN
-========================= */
+/* LOGIN */
 
-#countdown-screen {
-    min-height: 100vh;
+#login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #050505;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px 40px;
-    border-bottom: 1px solid var(--border);
-    background: radial-gradient(
-        circle at 50% 50%,
-        rgba(229,9,20,0.12),
-        rgba(5,5,5,0.25) 70%
-    );
-    position: relative;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    font-size: 0.85rem;
-    letter-spacing: 3px;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
 }
 
-.brand {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.2rem;
+.login-content {
+    width: 100%;
+    max-width: 430px;
+}
+
+.logo {
+    font: 800 3.5rem Syne, sans-serif;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.login-label {
+    color: var(--muted);
+    font-size: .65rem;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+#password-input {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    outline: none;
+    text-align: center;
+    font: .9rem 'Space Mono', monospace;
+    letter-spacing: 7px;
+}
+
+#password-input:focus {
+    border-color: var(--red);
+}
+
+#login-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 17px;
+    background: var(--red);
+    border: none;
+    color: white;
+    font: 700 .7rem 'Space Mono', monospace;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+#login-error {
+    color: var(--red);
+    font-size: .65rem;
+    letter-spacing: 2px;
+    margin-top: 18px;
+    min-height: 18px;
+}
+
+.login-footer {
+    margin-top: 55px;
+    color: #555;
+    font-size: .55rem;
     letter-spacing: 2px;
 }
 
-.brand span {
-    color: var(--accent);
+/* HOMEPAGE */
+
+#trilogy-page header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6%;
+    border-bottom: 1px solid var(--border);
 }
 
-.top-label {
+.header-logo {
+    font: 800 1.2rem Syne, sans-serif;
+    letter-spacing: 4px;
+}
+
+.header-logo span {
+    color: var(--red);
+}
+
+.header-label {
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: .6rem;
+    letter-spacing: 3px;
 }
 
-.intro-content {
+#trilogy-page main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 100px 30px 90px;
+}
+
+.intro {
     text-align: center;
-    max-width: 900px;
-    margin: 40px auto;
+    margin-bottom: 85px;
 }
 
 .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 4px;
-    color: var(--accent);
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-.intro-content h1 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.8rem, 8vw, 6.5rem);
-    line-height: 0.95;
-    letter-spacing: -2px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.intro-content h1 span {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--text);
-    letter-spacing: 2px;
-}
-
-.intro-description {
-    font-size: 1rem;
+    color: var(--red);
+    font-size: .65rem;
     letter-spacing: 5px;
-    color: var(--muted);
-    margin-bottom: 50px;
 }
 
-.countdown {
+#trilogy-page h1 {
+    font: 800 clamp(3rem, 10vw, 7rem)/1 Syne, sans-serif;
+    letter-spacing: -3px;
+    margin: 22px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: .7rem;
+    letter-spacing: 4px;
+}
+
+.albums {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.album-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.cover-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #111;
+    aspect-ratio: 1;
+}
+
+.cover-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .6s, filter .6s;
+}
+
+.album-card:hover img {
+    transform: scale(1.04);
+}
+
+/* ALBUM GIÀ USCITO */
+
+.album-card:not(.locked):not(.future) img {
+    filter: none;
+}
+
+/* ALBUM IN ARRIVO */
+
+.album-card.locked img {
+    filter: grayscale(1) brightness(.35);
+}
+
+/* ALBUM FUTURO: MOLTO SFUOCATO */
+
+.album-card.future img {
+    filter: grayscale(1) brightness(.18) blur(8px);
+    transform: scale(1.08);
+}
+
+.album-card.future:hover img {
+    transform: scale(1.08);
+}
+
+.cover-status {
+    position: absolute;
+    inset: 0;
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-    gap: clamp(10px, 3vw, 30px);
-}
-
-.time-unit {
-    display: flex;
     flex-direction: column;
-    align-items: center;
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,.12);
+    pointer-events: none;
 }
 
-.time-unit span {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2rem, 6vw, 4.5rem);
-    line-height: 1;
-    animation: subtleBlink 3s infinite;
+.status-label {
+    color: white;
+    font-size: .65rem;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 10px black;
 }
 
-.time-unit small {
-    font-size: 0.65rem;
+.card-info {
+    padding: 20px 2px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+    font: 800 1.8rem Syne, sans-serif;
     letter-spacing: 2px;
+}
+
+.card-date {
     color: var(--muted);
-    margin-top: 10px;
+    font-size: .65rem;
+    letter-spacing: 2px;
+    margin-top: 8px;
 }
 
-.separator {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.5rem, 4vw, 3rem);
-    color: var(--accent);
-    margin-top: -20px;
-    animation: redFlicker 2s infinite;
+.card-countdown {
+    color: var(--red);
+    font-size: .65rem;
+    letter-spacing: 2px;
+    margin-top: 13px;
 }
 
-.bottom-label {
+.bottom-message {
+    text-align: center;
+    margin-top: 100px;
+    padding-top: 35px;
+    border-top: 1px solid var(--border);
+}
+
+.bottom-message p {
+    color: var(--muted);
+    font-size: .65rem;
+    letter-spacing: 3px;
+    line-height: 2.2;
+}
+
+#trilogy-page footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 35px 20px;
+    color: #666;
+    font-size: .6rem;
+    letter-spacing: 2px;
+}
+
+/* PAGINA ALBUM */
+
+#album-page .topbar {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
+    padding: 28px 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+#album-page .brand {
+    font: 800 1.2rem Syne, sans-serif;
+    letter-spacing: 3px;
+}
+
+#album-page .brand span {
+    color: var(--red);
+}
+
+#album-page .back {
+    font-size: .7rem;
+    letter-spacing: 2px;
     text-decoration: none;
     color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    gap: 8px;
-    transition: color 0.3s;
-    animation: subtleBlink 3s infinite;
+    transition: color .2s;
+    background: transparent;
+    border: 0;
+    font-family: 'Space Mono', monospace;
+    cursor: pointer;
 }
 
-.bottom-label:hover {
-    color: var(--text);
+#album-page .back:hover {
+    color: var(--red);
 }
 
-.scroll-arrow {
-    animation: bounce 2s infinite;
-    color: var(--accent);
+#album-page main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px 100px;
 }
 
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(6px); }
-    60% { transform: translateY(3px); }
-}
-
-/* =========================
-   CONTENUTO BLOCCATO
-========================= */
-
-main.locked {
-    position: relative;
-    max-height: 85vh;
-    overflow: hidden;
-    user-select: none;
-}
-
-main.locked .page-section {
-    filter: blur(12px);
-    opacity: 0.3;
-    pointer-events: none;
-    transition: all 0.6s ease;
-}
-
-main.locked::after {
-    content: "IL CONTENUTO VERRÀ SBLOCCATO AL TERMINE DEL COUNTDOWN";
-    position: absolute;
-    top: 35vh;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(5,5,5,0.92);
-    border: 1px solid var(--accent);
-    color: var(--text);
-    padding: 20px 30px;
-    font-size: 0.8rem;
-    letter-spacing: 3px;
+#album-page .hero {
     text-align: center;
-    z-index: 10;
-    width: 85%;
-    max-width: 500px;
-    box-shadow: 0 0 40px rgba(0,0,0,0.9);
 }
 
-main.unlocked {
-    max-height: none;
-    overflow: visible;
+#album-page .eyebrow {
+    font-size: .7rem;
+    letter-spacing: 4px;
+    color: var(--red);
 }
 
-main.unlocked .page-section {
-    filter: none;
-    opacity: 1;
-    pointer-events: auto;
-    user-select: text;
+#album-page h1 {
+    font: 800 clamp(3rem,10vw,6.5rem)/1 Syne, sans-serif;
+    letter-spacing: -2px;
+    margin: 18px 0;
 }
 
-main.unlocked::after {
-    display: none;
-}
-
-/* =========================
-   SEZIONI
-========================= */
-
-.page-section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 100px 30px;
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-    background: rgba(5,5,5,0.12);
-}
-
-.page-section h2 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -1px;
-    margin-bottom: 25px;
-}
-
-.section-description {
+#album-page .date {
     color: var(--muted);
+    font-size: .75rem;
     letter-spacing: 3px;
-    font-size: 0.9rem;
 }
 
-/* COPERTINA */
+#album-page .cover {
+    display: block;
+    width: min(100%,480px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 45px auto 55px;
+    border: 1px solid var(--red);
+    box-shadow: 0 0 35px rgba(229,9,20,.25);
+}
 
-.artwork-placeholder {
-    width: 100%;
-    max-width: 380px;
+#album-page section {
+    padding: 55px 0;
+    border-top: 1px solid var(--border);
+}
+
+#album-page section h2 {
+    font: 800 clamp(1.8rem,5vw,3rem) Syne, sans-serif;
+    letter-spacing: 2px;
+    margin: 12px 0 30px;
+}
+
+#album-page .section-label {
+    font-size: .65rem;
+    letter-spacing: 4px;
+    color: var(--red);
+}
+
+#album-page .tracklist {
+    border-top: 1px solid rgba(229,9,20,.5);
+}
+
+#album-page .track {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    padding: 17px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: .85rem;
+    letter-spacing: 2px;
+}
+
+#album-page .track span:first-child {
+    color: #ff2633;
+    font-weight: bold;
+}
+
+#album-page .story {
+    max-width: 750px;
+    color: #aaa;
+    font-size: .85rem;
+    line-height: 2.2;
+    letter-spacing: 1px;
+    white-space: pre-line;
+}
+
+#album-page .story p {
+    margin-bottom: 18px;
+}
+
+#album-page .platforms a {
+    display: inline-block;
+    margin: 8px 10px 0 0;
+    border: 1px solid var(--border);
+    padding: 13px 25px;
+    text-decoration: none;
+    font-size: .7rem;
+    letter-spacing: 2px;
+    color: white;
+}
+
+#album-page .platforms a:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/* COUNTDOWN ALBUM */
+
+#locked-view {
+    text-align: center;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+#locked-view h1 {
+    font-size: clamp(2.5rem,8vw,5rem);
+}
+
+#locked-view p {
+    color: var(--muted);
+    line-height: 2;
+    letter-spacing: 2px;
+    font-size: .75rem;
+}
+
+#locked-view .timer {
+    font: 800 clamp(1.4rem,5vw,2.5rem) Syne, sans-serif;
+    color: var(--red);
+    margin: 25px;
+}
+
+#locked-view .back {
+    margin-top: 25px;
+}
+
+.locked-cover {
+    width: min(320px, 75vw);
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    background: var(--surface);
-    border: 2px solid #e50914;
-    margin: 30px auto;
+    filter: grayscale(100%) brightness(.55);
+    opacity: .8;
     display: block;
-    box-shadow:
-        0 0 8px #e50914,
-        0 0 18px rgba(229,9,20,0.8),
-        0 0 35px rgba(229,9,20,0.5),
-        0 0 60px rgba(229,9,20,0.25),
-        0 25px 60px rgba(0,0,0,0.85);
+    margin: 25px auto 30px;
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 0 35px rgba(255,255,255,.08);
 }
 
-.album-name {
-    font-size: clamp(2rem,5vw,3.5rem) !important;
-    margin-bottom: 10px !important;
-    letter-spacing: 4px !important;
-}
-
-.artist-name {
-    color: var(--accent);
-    font-size: 0.85rem;
-    letter-spacing: 4px;
-}
-
-/* TRACKLIST */
-
-.tracklist {
-    margin-top: 50px;
-    text-align: left;
-    border-top: 1px solid rgba(229,9,20,0.5);
-    box-shadow: 0 -5px 25px rgba(229,9,20,0.12);
-}
-
-.track {
-    display: grid;
-    grid-template-columns: 50px 1fr auto;
-    align-items: center;
-    padding: 20px 10px;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    text-shadow: 0 0 8px rgba(255,255,255,0.15);
-    transition: background 0.3s ease,
-                padding-left 0.3s ease,
-                text-shadow 0.3s ease;
-    animation: subtleBlink 5s infinite;
-}
-
-.track:hover {
-    background: rgba(229,9,20,0.12);
-    padding-left: 18px;
-    box-shadow: inset 3px 0 0 #e50914;
-}
-
-.track span:first-child {
-    color: #ff1a25;
-    font-weight: 700;
-    text-shadow: 0 0 8px rgba(229,9,20,0.8);
-}
-
-.track span:last-child {
-    color: var(--muted);
-    font-size: 0.8rem;
-}
-
-.track:hover span {
-    text-shadow: 0 0 12px rgba(229,9,20,0.7);
-}
-
-.track:hover span:first-child {
-    color: #ff333d;
-    text-shadow: 0 0 15px #e50914;
-}
-
-/* CONCEPT */
-
-.concept-text {
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 2;
-    color: var(--muted);
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-}
-
-/* PUBBLICAZIONE */
-
-.release-date {
-    color: var(--accent);
-    letter-spacing: 4px;
-    font-size: 0.9rem;
-    margin-bottom: 40px;
-}
-
-.release-platforms {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.release-platforms a {
-    display: inline-block;
-    border: 1px solid var(--border);
-    padding: 14px 35px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 3px;
-    transition: all 0.3s;
-}
-
-.release-platforms a:hover {
-    border-color: var(--accent);
-    background: rgba(229,9,20,0.1);
-    color: var(--accent);
-}
-
-.release-month {
-    color: var(--accent);
-    text-shadow: 0 0 12px rgba(229,9,20,0.65);
-}
-
-/* FOOTER */
-
-footer {
+#album-page footer {
     text-align: center;
-    padding: 60px 20px;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
     color: var(--muted);
-    line-height: 2.2;
-    background: rgba(5,5,5,0.35);
+    font-size: .65rem;
+    letter-spacing: 2px;
+}
+
+#album-page footer .brand {
+    margin-bottom: 10px;
 }
 
 /* DEBUG */
 
+#debug-button,
 #debug-toggle {
     position: fixed;
     bottom: 15px;
     right: 15px;
-    background: #111;
-    color: #fff;
-    border: 1px solid var(--accent);
-    padding: 8px 14px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem;
-    cursor: pointer;
     z-index: 999;
-    opacity: 0.7;
+    padding: 10px 15px;
+    background: #111;
+    color: white;
+    border: 1px solid var(--red);
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    cursor: pointer;
 }
 
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 600px) {
-
-    #countdown-screen {
-        padding: 25px 18px;
+@media(max-width:750px) {
+    #trilogy-page main {
+        padding: 70px 20px;
     }
 
-    .topbar {
-        font-size: 0.65rem;
-        letter-spacing: 1px;
+    .albums {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: auto;
+        gap: 35px;
     }
 
-    .intro-content h1 {
-        font-size: clamp(2.4rem, 9vw, 4rem);
+    .intro {
+        margin-bottom: 55px;
     }
 
-    .intro-description {
-        font-size: 0.7rem;
-        letter-spacing: 2px;
+    #trilogy-page header {
+        padding: 22px 20px;
     }
 
-    .time-unit small {
-        font-size: 0.55rem;
-        letter-spacing: 1px;
+    .header-label {
+        font-size: .5rem;
     }
 
-    .page-section {
-        padding: 75px 20px;
-    }
-
-    .tracklist .track {
-        text-shadow:
-            0 0 6px rgba(255,255,255,0.7),
-            0 0 14px rgba(229,9,20,0.5);
-    }
-
-    .tracklist .track span:first-child {
-        color: #ff2633;
-        text-shadow:
-            0 0 6px #e50914,
-            0 0 15px rgba(229,9,20,0.9);
-    }
-
-    .tracklist .track span:last-child {
-        color: #ff555d;
-        text-shadow: 0 0 10px rgba(229,9,20,0.7);
-    }
-
-    .track span:last-child {
-        font-size: 0.65rem;
-    }
-
-    .concept-text {
-        font-size: 0.8rem;
-        letter-spacing: 1px;
-    }
-
-    main.locked::after {
-        font-size: 0.65rem;
-        letter-spacing: 1px;
-        padding: 18px;
-    }
-
-    #background-video {
-        opacity: 0.5;
-    }
-
-    .password-brand {
-        margin-bottom: 50px;
-    }
-
-    .password-footer {
-        margin-top: 55px;
-    }
-
-    #password-input {
-        font-size: 1.3rem;
+    .card-title {
+        font-size: 1.6rem;
     }
 }
 
-/* ANIMAZIONI RIDOTTE */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+@media(max-width:600px) {
+    #album-page .topbar {
+        padding: 22px 18px;
     }
 
-}
+    #album-page .back {
+        font-size: .6rem;
+    }
 
+    #album-page main {
+        padding: 45px 20px 70px;
+    }
+
+    #album-page .track {
+        font-size: .72rem;
+        grid-template-columns: 40px 1fr;
+    }
+}
 </style>
 </head>
 
 <body>
-
-<!-- =========================
-     SCHERMATA DI ACCESSO
-========================= -->
-
-<div id="password-screen">
-
-    <div class="password-container">
-
-        <div class="password-brand">
-            S<span>*****</span>O
-        </div>
-
-        <p class="password-eyebrow">
-            ACCESSO RISERVATO
-        </p>
-
-        <h1 class="password-title">
-            PASSWORD
-        </h1>
-
-        <p class="password-description">
-            QUESTO CONTENUTO È PROTETTO.<br>
-            INSERISCI IL CODICE PER CONTINUARE.
-        </p>
-
-        <form class="password-form" id="password-form">
-
-            <input
-                type="password"
-                id="password-input"
-                placeholder="••••••"
-                maxlength="6"
-                inputmode="numeric"
-                pattern="[0-9]{6}"
-                autocomplete="off"
-                aria-label="Inserisci la password"
-                required
-            >
-
-            <p id="password-error">
-                ACCESSO NEGATO — RIPROVA
-            </p>
-
-            <button type="submit" id="password-submit">
-                AUTORIZZA ACCESSO →
-            </button>
-
-        </form>
-
-        <p class="password-footer">
-            M4NU
-        </p>
-
-    </div>
-
-</div>
-
-<!-- AUDIO SCHERMATA PASSWORD -->
-
-<audio id="password-audio" loop preload="auto">
-    <source src="vinile.mp3" type="audio/mpeg">
-</audio>
 
 <!-- VIDEO DI SFONDO -->
 
@@ -870,514 +585,641 @@ footer {
     <source src="background.mp4" type="video/mp4">
 </video>
 
-<div class="background-overlay"></div>
+<!-- AUDIO -->
 
-<!-- AUDIO PRINCIPALE: NON HA AUTOPLAY -->
+<audio id="vinyl-audio" src="vinile.mp3" loop preload="auto"></audio>
+<audio id="background-audio" src="background.mp3" loop preload="auto"></audio>
 
-<audio id="background-audio" loop preload="auto">
-    <source src="background.mp3" type="audio/mpeg">
-</audio>
+<!-- LOGIN -->
 
-<!-- =========================
-     COUNTDOWN
-========================= -->
+<div id="login-screen">
+    <div class="login-content">
+        <div class="logo">M<span>4</span>NU</div>
+        <p class="login-label">ACCESSO RISERVATO</p>
 
-<section id="countdown-screen">
-
-    <div class="topbar">
-        <div class="brand">S<span>*****</span>O</div>
-    </div>
-
-    <div class="intro-content">
-
-        <p class="eyebrow">M4NU</p>
-
-        <h1>
-            <span>L'ATTESA</span> È FINITA
-        </h1>
-
-        <div class="countdown">
-
-            <div class="time-unit">
-                <span id="days">00</span>
-                <small>GIORNI</small>
-            </div>
-
-            <div class="separator">:</div>
-
-            <div class="time-unit">
-                <span id="hours">00</span>
-                <small>ORE</small>
-            </div>
-
-            <div class="separator">:</div>
-
-            <div class="time-unit">
-                <span id="minutes">00</span>
-                <small>MINUTI</small>
-            </div>
-
-            <div class="separator">:</div>
-
-            <div class="time-unit">
-                <span id="seconds">00</span>
-                <small>SECONDI</small>
-            </div>
-
-        </div>
-
-    </div>
-
-    <a href="#announcement" class="bottom-label">
-        SCOPRI DI PIÙ
-        <span class="scroll-arrow">↓</span>
-    </a>
-
-</section>
-
-<!-- =========================
-     ANNUNCIO
-========================= -->
-
-<main id="announcement" class="locked">
-
-    <!-- COPERTINA -->
-
-    <section class="page-section">
-
-        <p class="eyebrow">01 / IL PROGETTO</p>
-
-        <p class="section-description">
-            IL PROGETTO PIÙ AMBIZIOSO
-        </p>
-
-        <img
-            src="cover.png"
-            alt="Copertina del progetto"
-            class="artwork-placeholder"
-        >
-
-        <h2 class="album-name">SICARIO</h2>
-
-        <p class="artist-name">M4NU</p>
-
-    </section>
-
-    <!-- TRACKLIST -->
-
-    <section class="page-section">
-
-        <p class="eyebrow">02 / ELENCO TRACCE</p>
-
-        <h2>TRACKLIST</h2>
-
-        <div class="tracklist">
-
-            <div class="track"><span>01</span><span>-459.67 °F</span></div>
-            <div class="track"><span>02</span><span>SAN PAUL GAULTIER</span></div>
-            <div class="track"><span>03</span><span>SICARIO</span></div>
-            <div class="track"><span>04</span><span>RATTI SVIZZERI</span></div>
-            <div class="track"><span>05</span><span>DIVINA TRAGEDIA</span></div>
-            <div class="track"><span>06</span><span>PIAGA</span></div>
-            <div class="track"><span>07</span><span>ALASKA</span></div>
-            <div class="track"><span>08</span><span>OCCHI + ROSSI</span></div>
-            <div class="track"><span>09</span><span>CARTE FALSE</span></div>
-            <div class="track"><span>10</span><span>OCEAN DRIVE</span></div>
-            <div class="track"><span>11</span><span>NEW JERSEY</span></div>
-            <div class="track"><span>12</span><span>BLURAY</span></div>
-            <div class="track"><span>13</span><span>-</span></div>
-            <div class="track"><span>14</span><span>-</span></div>
-            <div class="track"><span>15</span><span>-</span></div>
-            <div class="track"><span>16</span><span>-</span></div>
-            <div class="track"><span>17</span><span>-</span></div>
-            <div class="track"><span>18</span><span>-</span></div>
-            <div class="track"><span>19</span><span>-</span></div>
-            <div class="track"><span>20</span><span>-</span></div>
-
-
-        </div>
-
-    </section>
-
-    <!-- CONCEPT -->
-
-    <section class="page-section">
-
-        <p class="eyebrow">03 / IL CONCEPT</p>
-
-        <h2>STORIA.</h2>
-
-        <p class="concept-text">
-
-            COS'È: SICARIO?
-
-            <br><br>
-
-            <strong>SICARIO</strong> è il racconto di un viaggio dentro il caos. Un mondo fatto di illusioni, tradimenti, ambizione e contraddizioni, in cui ogni scelta ha un prezzo e niente è davvero come sembra.
-
-            Attraverso queste tracce racconto ciò che vedo, ciò che vivo e ciò che mi attraversa. Mi muovo tra realtà e finzione, tra eccessi e vuoti, tra persone di cui fidarmi e promesse destinate a crollare.
-
-            Cerco qualcosa, ma non so più distinguere se si tratti di potere, redenzione o semplicemente una via di fuga. Ogni esperienza lascia un segno, ogni errore diventa parte del percorso e ogni certezza sembra destinata a dissolversi.
-
-            <strong>SICARIO</strong> è il mio modo di dare forma a tutto questo. Non cerco di giustificarmi né di trovare risposte. Racconto le contraddizioni, le ossessioni e le conseguenze delle mie scelte.
-
-            Non so dove finirà questo viaggio. So soltanto che, una volta iniziato, non posso più fingere di essere quello di prima.
-
-        </p>
-
-    </section>
-
-    <!-- PUBBLICAZIONE -->
-
-    <section class="page-section">
-
-        <p class="eyebrow">04 / DATA DI USCITA</p>
-
-        <h2>
-            IN ARRIVO IL<br>
-            <span class="release-month">5 / 12</span>
-        </h2>
-
-        <p class="release-date">
-            ATTIVA LA CAMPANELLA PER NON PERDERTI L'ALBUM
-        </p>
-
-        <div class="release-platforms">
-
-            <a
-                href="https://www.youtube.com/@PRODM0NS73R"
-                target="_blank"
-                rel="noopener noreferrer"
+        <form id="login-form">
+            <input
+                id="password-input"
+                type="password"
+                placeholder="PASSWORD"
+                autocomplete="off"
+                required
             >
-                YOUTUBE ↗
+            <button id="login-button" type="submit">ENTRA</button>
+        </form>
+
+        <p id="login-error"></p>
+        <p class="login-footer">UN PROGETTO M4NU © 2026—2027</p>
+    </div>
+</div>
+
+<!-- HOMEPAGE / TRILOGIA -->
+
+<div id="trilogy-page" hidden>
+
+    <header>
+        <div class="header-logo">M<span>4</span>NU</div>
+        <div class="header-label">THE TRILOGY / 2026—2027</div>
+    </header>
+
+    <main>
+
+        <div class="intro">
+            <h1>THE TRILOGY</h1>
+            <p class="subtitle">SELEZIONA UN CAPITOLO PER CONTINUARE.</p>
+        </div>
+
+        <div class="albums">
+
+            <a class="album-card" href="?album=sicario" data-album="sicario" id="card-sicario">
+                <div class="cover-wrap">
+                    <img src="sicario.png" alt="Copertina SICARIO">
+                    <div class="cover-status">
+                        <span class="status-label" id="status-sicario">CAPITOLO I</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">SICARIO</div>
+                    <div class="card-date">05 / 12 / 2026</div>
+                    <div class="card-countdown" id="count-sicario"></div>
+                </div>
+            </a>
+
+            <a class="album-card" href="?album=delirio" data-album="delirio" id="card-delirio">
+                <div class="cover-wrap">
+                    <img src="delirio.png" alt="Copertina DELIRIO">
+                    <div class="cover-status">
+                        <span class="status-label" id="status-delirio">CAPITOLO II</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">DELIRIO</div>
+                    <div class="card-date">25 / 12 / 2026</div>
+                    <div class="card-countdown" id="count-delirio"></div>
+                </div>
+            </a>
+
+            <a class="album-card" href="?album=yhan" data-album="yhan" id="card-yhan">
+                <div class="cover-wrap">
+                    <img src="yhan.png" alt="Copertina YHAN">
+                    <div class="cover-status">
+                        <span class="status-label" id="status-yhan">CAPITOLO III</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">YHAN</div>
+                    <div class="card-date">25 / 01 / 2027</div>
+                    <div class="card-countdown" id="count-yhan"></div>
+                </div>
             </a>
 
         </div>
 
-    </section>
+        <div class="bottom-message">
+            <p>OGNI CAPITOLO HA UNA DATA.</p>
+            <p>OGNI DATA NASCONDE UNA STORIA.</p>
+        </div>
 
-</main>
+    </main>
 
-<!-- =========================
-     FOOTER
-========================= -->
+    <footer>
+        M4NU — TUTTI I DIRITTI RISERVATI © 2026—2027
+    </footer>
 
-<footer>
+</div>
 
-    <div class="brand">S<span>*****</span>O</div>
+<!-- PAGINA ALBUM -->
 
-    <p>TUTTI I DIRITTI RISERVATI © 2026</p>
+<div id="album-page" hidden>
 
-</footer>
+    <header class="topbar">
+        <div class="brand">M<span>4</span>NU</div>
 
-<!-- DEBUG -->
+        <button class="back" id="back-to-trilogy">
+            ← TORNA ALLA TRILOGIA
+        </button>
+    </header>
 
-<button id="debug-toggle" hidden>
-    PROVA SBLOCCO
-</button>
+    <!-- ALBUM BLOCCATO -->
 
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+    <div id="locked-view" hidden>
+
+        <p class="eyebrow">ACCESSO NON ANCORA AUTORIZZATO</p>
+
+        <img
+            id="locked-cover"
+            class="locked-cover"
+            src=""
+            alt="Copertina album non ancora pubblicato"
+        >
+
+        <h1 id="locked-title">ALBUM BLOCCATO</h1>
+
+        <p>
+            QUESTO CAPITOLO NON È ANCORA STATO RIVELATO.<br>
+            TORNA QUANDO IL COUNTDOWN SARÀ TERMINATO.
+        </p>
+
+        <div class="timer" id="locked-timer">00:00:00</div>
+
+        <button class="back" id="back-from-locked">
+            ← TORNA ALLA TRILOGIA
+        </button>
+
+    </div>
+
+    <!-- ALBUM SBLOCCATO -->
+
+    <main id="album-content" hidden>
+
+        <div class="hero">
+            <p class="eyebrow" id="chapter">CAPITOLO I</p>
+            <h1 id="album-title">SICARIO</h1>
+            <p class="date" id="album-date">05 / 12 / 2026</p>
+
+            <img class="cover" id="album-cover" src="sicario.png" alt="Copertina album">
+        </div>
+
+        <section>
+            <h2>TRACKLIST</h2>
+            <div class="tracklist" id="tracklist"></div>
+        </section>
+
+        <section>
+            <h2>STORIA</h2>
+            <div class="story" id="album-story"></div>
+        </section>
+
+        <section>
+            <h2>PREMIÈRE</h2>
+
+            <p class="story" id="release-copy">
+                ATTIVA LA CAMPANELLA PER NON PERDERTI IL PROGETTO.
+            </p>
+
+            <div class="platforms">
+                <a href="https://www.youtube.com/@PRODM0NS73R"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    YOUTUBE ↗
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="brand">M<span>4</span>NU</div>
+        <p>TUTTI I DIRITTI RISERVATI © 2026—2027</p>
+    </footer>
+
+</div>
+
+<!-- PULSANTI TEST -->
+
+<button id="debug-button" hidden>TEST SBLOCCO</button>
+<button id="debug-toggle" hidden>TEST SBLOCCO</button>
 
 <script>
+/* CONFIGURAZIONE */
 
-/* =========================
-   ELEMENTI
-========================= */
+const PASSWORD = "236451";
 
-const correctPassword = "236451";
+const albums = {
+    sicario: {
+        title: "SICARIO",
+        chapter: "CAPITOLO I",
+        date: "05 / 12 / 2026",
+        release: "2026-11-28T13:21:00+01:00",
+        cover: "sicario.png",
 
-const passwordScreen = document.getElementById("password-screen");
-const passwordForm = document.getElementById("password-form");
-const passwordInput = document.getElementById("password-input");
-const passwordError = document.getElementById("password-error");
-const passwordSubmit = document.getElementById("password-submit");
+        tracks: [
+            "-459.67 °F",
+            "SAN PAUL GAULTIER",
+            "SICARIO",
+            "RATTI SVIZZERI",
+            "DIVINA TRAGEDIA",
+            "PIAGA",
+            "ALASKA",
+            "OCCHI + ROSSI",
+            "CARTE FALSE",
+            "OCEAN DRIVE",
+            "NEW JERSEY",
+            "BLURAY",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—"
+        ],
 
-const passwordAudio = document.getElementById("password-audio");
+        story: `COS'È: SICARIO?
+
+SICARIO è il racconto di un viaggio dentro il caos. Un mondo fatto di illusioni, tradimenti, ambizione e contraddizioni, in cui ogni scelta ha un prezzo e niente è davvero come sembra.
+
+Attraverso queste tracce racconto ciò che vedo, ciò che vivo e ciò che mi attraversa. Mi muovo tra realtà e finzione, tra eccessi e vuoti, tra persone di cui fidarmi e promesse destinate a crollare.
+
+Cerco qualcosa, ma non so più distinguere se si tratti di potere, redenzione o semplicemente una via di fuga. Ogni esperienza lascia un segno, ogni errore diventa parte del percorso e ogni certezza sembra destinata a dissolversi.
+
+SICARIO è il mio modo di dare forma a tutto questo. Non cerco di giustificarmi né di trovare risposte. Racconto le contraddizioni, le ossessioni e le conseguenze delle mie scelte.
+
+Non so dove finirà questo viaggio. So soltanto che, una volta iniziato, non posso più fingere di essere quello di prima.`
+    },
+
+    delirio: {
+        title: "DELIRIO",
+        chapter: "CAPITOLO II",
+        date: "25 / 12 / 2026",
+        release: "2026-12-25T00:00:00+01:00",
+        cover: "delirio.png",
+        tracks: ["TRACKLIST IN ARRIVO"],
+        story: "La storia di DELIRIO verrà rivelata il 25 dicembre. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
+    },
+
+    yhan: {
+        title: "YHAN",
+        chapter: "CAPITOLO III",
+        date: "25 / 01 / 2027",
+        release: "2027-01-25T00:00:00+01:00",
+        cover: "yhan.png",
+        tracks: ["TRACKLIST IN ARRIVO"],
+        story: "La storia di YHAN verrà rivelata il 25 gennaio. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
+    }
+};
+
+/* ELEMENTI */
+
+const loginScreen = document.getElementById("login-screen");
+const trilogyPage = document.getElementById("trilogy-page");
+const albumPage = document.getElementById("album-page");
+
+const vinylAudio = document.getElementById("vinyl-audio");
 const backgroundAudio = document.getElementById("background-audio");
 
-const announcement = document.getElementById("announcement");
-const debugButton = document.getElementById("debug-toggle");
+const loginForm = document.getElementById("login-form");
+const passwordInput = document.getElementById("password-input");
+const loginError = document.getElementById("login-error");
 
-/* =========================
-   STATO ACCESSO
-========================= */
+const lockedView = document.getElementById("locked-view");
+const albumContent = document.getElementById("album-content");
 
-let accessGranted = false;
-let passwordAudioStarted = false;
-let backgroundAudioStarted = false;
+const debugButton = document.getElementById("debug-button");
+const debugToggle = document.getElementById("debug-toggle");
 
-passwordAudio.volume = 0.35;
-backgroundAudio.volume = 0.25;
+let currentAlbum = null;
+let debugUnlocked = false;
 
-/* =========================
-   AUDIO VINILE
-========================= */
+const debugMode =
+    new URLSearchParams(location.search).get("debug") === "1";
 
-async function startPasswordAudio() {
+/* AUDIO */
 
-    if (accessGranted || passwordAudioStarted) {
-        return;
-    }
+backgroundAudio.volume = 0.35;
+vinylAudio.volume = 0.45;
 
-    try {
-
-        await passwordAudio.play();
-
-        passwordAudioStarted = true;
-
-    } catch (error) {
-
-        // L'autoplay può essere bloccato dal browser.
-        // Verrà riprovato alla prima interazione.
-
-    }
-
+function startVinyl() {
+    vinylAudio.play().catch(() => {});
 }
 
-// Tentativo automatico all'apertura della pagina.
+function startBackgroundAudio() {
+    vinylAudio.pause();
+    vinylAudio.currentTime = 0;
 
-startPasswordAudio();
-
-/* =========================
-   PRIMA INTERAZIONE
-========================= */
-
-function enablePasswordAudio() {
-
-    if (
-        !accessGranted &&
-        !passwordAudioStarted &&
-        !passwordScreen.classList.contains("hidden")
-    ) {
-
-        startPasswordAudio();
-
-    }
-
+    backgroundAudio.play().catch(() => {
+        console.log("Il browser ha bloccato l'avvio automatico dell'audio.");
+    });
 }
 
-document.addEventListener("pointerdown", enablePasswordAudio);
-document.addEventListener("keydown", enablePasswordAudio);
-document.addEventListener("touchstart", enablePasswordAudio);
+/* LOGIN */
 
-/* =========================
-   AUDIO PRINCIPALE
-========================= */
+function enterSite() {
+    sessionStorage.setItem("m4nu_access", "granted");
 
-async function startBackgroundAudio() {
+    loginScreen.hidden = true;
 
-    if (!accessGranted || backgroundAudioStarted) {
-        return;
-    }
+    startBackgroundAudio();
 
-    try {
-
-        await backgroundAudio.play();
-
-        backgroundAudioStarted = true;
-
-    } catch (error) {
-
-        // Se il browser blocca la riproduzione,
-        // sarà possibile riprovare con un'interazione.
-
-        console.warn("Riproduzione audio non riuscita:", error);
-
-    }
-
+    renderCurrentRoute();
 }
 
-/* =========================
-   PASSWORD
-========================= */
-
-passwordForm.addEventListener("submit", async function(event) {
-
+loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (accessGranted) {
-        return;
-    }
-
-    const enteredPassword = passwordInput.value;
-
-    if (enteredPassword === correctPassword) {
-
-        accessGranted = true;
-
-        passwordError.classList.remove("visible");
-        passwordScreen.classList.remove("error");
-        passwordScreen.classList.add("success");
-
-        passwordInput.disabled = true;
-        passwordSubmit.disabled = true;
-
-        /*
-         * 1. FERMA IL VINILE
-         */
-
-        passwordAudio.pause();
-        passwordAudio.currentTime = 0;
-        passwordAudioStarted = false;
-
-        /*
-         * 2. AVVIA LA MUSICA PRINCIPALE
-         *
-         * La chiamata avviene direttamente
-         * durante l'invio del modulo.
-         */
-
-        await startBackgroundAudio();
-
-        /*
-         * 3. NASCONDE LA SCHERMATA PASSWORD
-         */
-
-        setTimeout(function() {
-
-            passwordScreen.classList.add("hidden");
-
-        }, 700);
-
+    if (passwordInput.value === PASSWORD) {
+        loginError.textContent = "";
+        enterSite();
     } else {
-
-        passwordScreen.classList.remove("error");
-
-        void passwordScreen.offsetWidth;
-
-        passwordScreen.classList.add("error");
-
-        passwordError.textContent = "ACCESSO NEGATO — RIPROVA";
-
-        passwordError.classList.add("visible");
-
+        loginError.textContent = "PASSWORD ERRATA.";
         passwordInput.value = "";
-
         passwordInput.focus();
-
-        setTimeout(function() {
-
-            passwordScreen.classList.remove("error");
-
-        }, 500);
-
     }
-
 });
 
-/* =========================
-   RIMOZIONE ERRORE
-========================= */
+/* NAVIGAZIONE */
 
-passwordInput.addEventListener("input", function() {
+function navigateToAlbum(key) {
+    if (!albums[key]) return;
 
-    passwordError.classList.remove("visible");
-    passwordScreen.classList.remove("error");
+    const url = new URL(window.location.href);
+    url.searchParams.set("album", key);
 
-});
+    history.pushState({}, "", url);
 
-/* =========================
-   COUNTDOWN
-========================= */
-
-const targetDate = new Date(
-    "2026-12-25T00:00:00+01:00"
-).getTime();
-
-const daysElement = document.getElementById("days");
-const hoursElement = document.getElementById("hours");
-const minutesElement = document.getElementById("minutes");
-const secondsElement = document.getElementById("seconds");
-
-function unlockContent() {
-
-    announcement.classList.remove("locked");
-    announcement.classList.add("unlocked");
-
+    renderCurrentRoute();
 }
 
-function updateCountdown() {
+function navigateToTrilogy() {
+    const url = new URL(window.location.href);
 
-    const now = Date.now();
-    const distance = targetDate - now;
+    url.searchParams.delete("album");
 
-    if (distance <= 0) {
+    history.pushState({}, "", url);
 
-        daysElement.textContent = "00";
-        hoursElement.textContent = "00";
-        minutesElement.textContent = "00";
-        secondsElement.textContent = "00";
+    renderCurrentRoute();
+}
 
-        unlockContent();
+document.querySelectorAll(".album-card").forEach(card => {
+    card.addEventListener("click", function(event) {
+        event.preventDefault();
 
+        const key = this.dataset.album;
+        navigateToAlbum(key);
+    });
+});
+
+document.getElementById("back-to-trilogy")
+    .addEventListener("click", navigateToTrilogy);
+
+document.getElementById("back-from-locked")
+    .addEventListener("click", navigateToTrilogy);
+
+window.addEventListener("popstate", function() {
+    if (sessionStorage.getItem("m4nu_access") === "granted") {
+        renderCurrentRoute();
+    }
+});
+
+/* GESTIONE SCHERMATE */
+
+function renderCurrentRoute() {
+    if (sessionStorage.getItem("m4nu_access") !== "granted") {
+        loginScreen.hidden = false;
+        trilogyPage.hidden = true;
+        albumPage.hidden = true;
+
+        startVinyl();
         return;
-
     }
 
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
+    loginScreen.hidden = true;
+    vinylAudio.pause();
 
-    const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) /
-        (1000 * 60 * 60)
-    );
+    const params = new URLSearchParams(window.location.search);
+    const requestedAlbum = params.get("album");
 
-    const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) /
-        (1000 * 60)
-    );
-
-    const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
-    );
-
-    daysElement.textContent = String(days).padStart(2, "0");
-    hoursElement.textContent = String(hours).padStart(2, "0");
-    minutesElement.textContent = String(minutes).padStart(2, "0");
-    secondsElement.textContent = String(seconds).padStart(2, "0");
-
+    if (requestedAlbum && albums[requestedAlbum]) {
+        showAlbumPage(requestedAlbum);
+    } else {
+        showTrilogyPage();
+    }
 }
 
-updateCountdown();
+function showTrilogyPage() {
+    albumPage.hidden = true;
+    trilogyPage.hidden = false;
 
-setInterval(updateCountdown, 1000);
+    document.title = "M4NU — THE TRILOGY";
 
-/* =========================
-   MODALITÀ DEBUG
-========================= */
+    updateCards();
+}
 
-if (
-    new URLSearchParams(window.location.search).get("debug") === "1"
-) {
+function showAlbumPage(key) {
+    currentAlbum = albums[key];
 
+    trilogyPage.hidden = true;
+    albumPage.hidden = false;
+
+    debugUnlocked = false;
+
+    document.title = "M4NU — " + currentAlbum.title;
+
+    updateLock();
+
+    if (debugMode) {
+        debugToggle.hidden = false;
+        debugToggle.textContent = "TEST SBLOCCO";
+    } else {
+        debugToggle.hidden = true;
+    }
+}
+
+/* COUNTDOWN HOMEPAGE */
+
+function formatCountdown(date) {
+    const difference = date.getTime() - Date.now();
+
+    if (difference <= 0) return "DISPONIBILE";
+
+    const total = Math.floor(difference / 1000);
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
+
+    return `${days}G : ${String(hours).padStart(2,"0")}H : ${String(minutes).padStart(2,"0")}M : ${String(seconds).padStart(2,"0")}S`;
+}
+
+/* AGGIORNAMENTO COPERTINE */
+
+function updateCards() {
+    const now = Date.now();
+
+    const previousAlbums = {
+        sicario: null,
+        delirio: "sicario",
+        yhan: "delirio"
+    };
+
+    Object.entries(albums).forEach(([key, album]) => {
+        const card = document.getElementById("card-" + key);
+        const status = document.getElementById("status-" + key);
+        const count = document.getElementById("count-" + key);
+
+        if (!card || !status || !count) return;
+
+        const releaseTime = new Date(album.release).getTime();
+
+        const unlocked =
+            now >= releaseTime || debugUnlocked;
+
+        const previousAlbum = previousAlbums[key];
+
+        const previousReleased =
+            previousAlbum === null ||
+            now >= new Date(albums[previousAlbum].release).getTime() ||
+            debugUnlocked;
+
+        // Rimuove e assegna le classi corrette
+        card.classList.toggle("locked", !unlocked && previousReleased);
+        card.classList.toggle("future", !previousReleased);
+
+        // Testi delle copertine
+        status.textContent = unlocked
+    ? ""
+    : previousReleased
+        ? "IN ARRIVO"
+        : "PROSSIMO CAPITOLO";
+
+        // Countdown
+        count.textContent = unlocked
+            ? "ENTRA NEL CAPITOLO ↗"
+            : formatCountdown(new Date(album.release));
+    });
+}
+
+/* MOSTRA CONTENUTO ALBUM */
+
+function showAlbumContent() {
+    if (!currentAlbum) return;
+
+    lockedView.hidden = true;
+    albumContent.hidden = false;
+
+    document.title = "M4NU — " + currentAlbum.title;
+
+    document.getElementById("chapter").textContent =
+        currentAlbum.chapter;
+
+    document.getElementById("album-title").textContent =
+        currentAlbum.title;
+
+    document.getElementById("album-date").textContent =
+        currentAlbum.date;
+
+    const cover = document.getElementById("album-cover");
+    cover.src = currentAlbum.cover;
+    cover.alt = "Copertina " + currentAlbum.title;
+
+    // TRACKLIST
+
+    const tracklist = document.getElementById("tracklist");
+    tracklist.replaceChildren();
+
+    currentAlbum.tracks.forEach((track, index) => {
+        const row = document.createElement("div");
+        row.className = "track";
+
+        const number = document.createElement("span");
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const name = document.createElement("span");
+        name.textContent = track;
+
+        row.appendChild(number);
+        row.appendChild(name);
+
+        tracklist.appendChild(row);
+    });
+
+    // STORIA
+
+    document.getElementById("album-story").textContent =
+        currentAlbum.story;
+}
+
+/* COUNTDOWN ALBUM */
+
+function updateLock() {
+    if (!currentAlbum) return;
+
+    const target = new Date(currentAlbum.release).getTime();
+    const left = target - Date.now();
+
+    if (left <= 0 || debugUnlocked) {
+        showAlbumContent();
+        return;
+    }
+
+    lockedView.hidden = false;
+    albumContent.hidden = true;
+
+    document.title = "M4NU — " + currentAlbum.title + " / LOCKED";
+
+    const lockedCover = document.getElementById("locked-cover");
+
+    lockedCover.src = currentAlbum.cover;
+    lockedCover.alt =
+        "Copertina di " + currentAlbum.title + " non ancora pubblicato";
+
+    document.getElementById("locked-title").textContent =
+        currentAlbum.title;
+
+    const seconds = Math.floor(left / 1000);
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    document.getElementById("locked-timer").textContent =
+        String(days).padStart(2, "0") + " : " +
+        String(hours).padStart(2, "0") + " : " +
+        String(minutes).padStart(2, "0") + " : " +
+        String(secs).padStart(2, "0");
+}
+
+/* TEST SBLOCCO HOMEPAGE */
+
+if (debugMode) {
     debugButton.hidden = false;
 
     debugButton.addEventListener("click", function() {
+        debugUnlocked = !debugUnlocked;
 
-        const isLocked = announcement.classList.contains("locked");
+        debugButton.textContent = debugUnlocked
+            ? "TEST BLOCCO"
+            : "TEST SBLOCCO";
 
-        if (isLocked) {
-
-            announcement.classList.remove("locked");
-            announcement.classList.add("unlocked");
-
-            debugButton.textContent = "PROVA BLOCCO";
-
-        } else {
-
-            announcement.classList.remove("unlocked");
-            announcement.classList.add("locked");
-
-            debugButton.textContent = "PROVA SBLOCCO";
-
-        }
-
+        updateCards();
     });
-
 }
+
+/* TEST SBLOCCO ALBUM */
+
+debugToggle.addEventListener("click", function() {
+    debugUnlocked = !debugUnlocked;
+
+    debugToggle.textContent = debugUnlocked
+        ? "TEST BLOCCO"
+        : "TEST SBLOCCO";
+
+    updateLock();
+});
+
+/* AVVIO */
+
+window.addEventListener("load", function() {
+    if (sessionStorage.getItem("m4nu_access") === "granted") {
+        loginScreen.hidden = true;
+        renderCurrentRoute();
+
+        backgroundAudio.play().catch(() => {});
+    } else {
+        startVinyl();
+    }
+});
+
+/* AGGIORNAMENTO AUTOMATICO */
+
+setInterval(function() {
+    updateCards();
+
+    if (!albumPage.hidden && currentAlbum) {
+        updateLock();
+    }
+}, 1000);
 
 </script>
 
