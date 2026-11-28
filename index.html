@@ -522,12 +522,6 @@ body::before {
     margin: 12px 0 30px;
 }
 
-#album-page .section-label {
-    font-size: .65rem;
-    letter-spacing: 4px;
-    color: var(--red);
-}
-
 #album-page .tracklist {
     border-top: 1px solid rgba(229,9,20,.5);
 }
@@ -553,10 +547,6 @@ body::before {
     line-height: 2.2;
     letter-spacing: 1px;
     white-space: pre-line;
-}
-
-#album-page .story p {
-    margin-bottom: 18px;
 }
 
 #album-page .platforms a {
@@ -608,6 +598,11 @@ body::before {
     #locked-view h1,
     #trilogy-page h1 {
         animation: none;
+    }
+
+    .menu-backdrop,
+    .site-menu {
+        transition: none;
     }
 }
 
@@ -756,7 +751,7 @@ body::before {
 
 <!-- VIDEO DI SFONDO -->
 
-<video id="background-video" autoplay muted loop playsinline>
+<video id="background-video" autoplay muted loop playsinline aria-hidden="true">
     <source src="background.mp4" type="video/mp4">
 </video>
 
@@ -777,14 +772,15 @@ body::before {
                 id="password-input"
                 type="password"
                 placeholder="PASSWORD"
+                aria-label="Password"
                 autocomplete="off"
                 required
             >
             <button id="login-button" type="submit">ENTRA</button>
         </form>
 
-        <p id="login-error"></p>
-        <p class="login-footer">UN PROGETTO M4NU © 2026—2027</p>
+        <p id="login-error" role="alert"></p>
+        <p class="login-footer">M4NU © 2026—2027</p>
     </div>
 </div>
 
@@ -904,14 +900,15 @@ body::before {
                 class="locked-cover"
                 src=""
                 alt="Copertina album non ancora pubblicato"
+                draggable="false"
             >
         </div>
 
         <h1 id="locked-title">ALBUM BLOCCATO</h1>
 
         <p>
-            QUESTO CAPITOLO NON È ANCORA STATO RIVELATO.<br>
-            TORNA QUANDO IL COUNTDOWN SARÀ TERMINATO.
+            QUESTO CAPITOLO NON È ANCORA STATO RIVELATO<br>
+            TORNA QUANDO IL COUNTDOWN SARÀ TERMINATO
         </p>
 
         <div class="timer" id="locked-timer">00:00:00</div>
@@ -979,7 +976,7 @@ body::before {
 <script>
 /* CONFIGURAZIONE */
 
-const PASSWORD = "236451";
+const PASSWORD = "n3w5hit";
 
 const albums = {
     sicario: {
@@ -1079,6 +1076,26 @@ let activeMenuTrigger = null;
 
 const debugMode =
     new URLSearchParams(location.search).get("debug") === "1";
+
+function preventLockedCoverActions(event) {
+    if (!(event.target instanceof Element)) return;
+
+    const image = event.target.closest("img");
+    if (!image) return;
+
+    if (image.id === "locked-cover") {
+        event.preventDefault();
+        return;
+    }
+
+    const card = image.closest(".album-card");
+    if (card && (card.classList.contains("locked") || card.classList.contains("future"))) {
+        event.preventDefault();
+    }
+}
+
+document.addEventListener("dragstart", preventLockedCoverActions);
+document.addEventListener("contextmenu", preventLockedCoverActions);
 
 /* AUDIO */
 
@@ -1222,6 +1239,17 @@ document.addEventListener("keydown", function(event) {
 
 document.querySelectorAll(".album-card").forEach(card => {
     card.addEventListener("click", function(event) {
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
         event.preventDefault();
 
         const key = this.dataset.album;
@@ -1341,14 +1369,21 @@ function updateCards() {
         // Rimuove e assegna le classi corrette
         card.classList.toggle("locked", !unlocked && previousReleased);
         card.classList.toggle("future", !previousReleased);
+        cover.draggable = unlocked;
 
-        if (unlocked) {
-            title.textContent = album.title;
-        } else {
-            const stars = document.createElement("span");
-            stars.className = "masked-stars";
-            stars.textContent = "*".repeat(album.title.length - 1);
-            title.replaceChildren(document.createTextNode(album.title.charAt(0)), stars);
+        const displayedTitle = unlocked
+            ? album.title
+            : album.title.charAt(0) + "*".repeat(album.title.length - 1);
+
+        if (title.textContent !== displayedTitle) {
+            if (unlocked) {
+                title.textContent = album.title;
+            } else {
+                const stars = document.createElement("span");
+                stars.className = "masked-stars";
+                stars.textContent = displayedTitle.slice(1);
+                title.replaceChildren(document.createTextNode(displayedTitle.charAt(0)), stars);
+            }
         }
         cover.alt = unlocked
             ? "Copertina " + album.title
@@ -1356,10 +1391,10 @@ function updateCards() {
 
         // Testi delle copertine
         status.textContent = unlocked
-    ? ""
-    : previousReleased
-        ? "IN ARRIVO"
-        : "PROSSIMO CAPITOLO";
+            ? ""
+            : previousReleased
+                ? "IN ARRIVO"
+                : "PROSSIMO CAPITOLO";
 
         // Countdown
         count.textContent = unlocked
