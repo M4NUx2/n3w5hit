@@ -31,6 +31,7 @@ body {
     font-family: 'Space Mono', monospace;
     min-height: 100vh;
     overflow-x: hidden;
+    isolation: isolate;
 }
 
 [hidden] {
@@ -45,6 +46,8 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: blur(4px);
+    transform: scale(1.04);
     opacity: .40;
     z-index: -2;
 }
@@ -64,7 +67,7 @@ body::before {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: #050505;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -151,16 +154,116 @@ body::before {
 .header-logo {
     font: 800 1.2rem Syne, sans-serif;
     letter-spacing: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .header-logo span {
     color: var(--red);
 }
 
+.header-logo:hover {
+    color: var(--red);
+}
+
+.header-logo:focus-visible {
+    outline: 1px solid var(--red);
+    outline-offset: 5px;
+}
+
 .header-label {
     color: var(--muted);
     font-size: .6rem;
     letter-spacing: 3px;
+}
+
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    border: 0;
+    background: rgba(0,0,0,.75);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.menu-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.site-menu {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1101;
+    width: min(360px, 85vw);
+    padding: 28px;
+    background: rgba(5,5,5,.97);
+    border-right: 1px solid var(--red);
+    box-shadow: 12px 0 40px rgba(0,0,0,.5);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s ease;
+}
+
+.site-menu.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.site-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.site-menu-label {
+    color: var(--red);
+    font-size: .7rem;
+    letter-spacing: 4px;
+}
+
+.site-menu-close {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font: 1.2rem 'Space Mono', monospace;
+    cursor: pointer;
+}
+
+.site-menu-close:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.site-menu nav {
+    display: grid;
+    gap: 0;
+    padding-top: 20px;
+}
+
+.site-menu nav a {
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: .75rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color .2s, padding-left .2s;
+}
+
+.site-menu nav a:hover,
+.site-menu nav a:focus-visible {
+    padding-left: 12px;
+    color: var(--red);
 }
 
 #trilogy-page main {
@@ -182,8 +285,25 @@ body::before {
 
 #trilogy-page h1 {
     font: 800 clamp(3rem, 10vw, 7rem)/1 Syne, sans-serif;
+    color: var(--red);
     letter-spacing: -3px;
     margin: 22px 0;
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--red);
+    animation: trilogy-border-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes trilogy-border-pulse {
+    0%, 100% {
+        border-color: rgba(229,9,20,.25);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--red);
+        box-shadow: 0 0 18px rgba(229,9,20,.9), 0 0 42px rgba(229,9,20,.55);
+    }
 }
 
 .subtitle {
@@ -278,6 +398,10 @@ body::before {
     letter-spacing: 2px;
 }
 
+.card-title .masked-stars {
+    color: var(--red);
+}
+
 .card-date {
     color: var(--muted);
     font-size: .65rem;
@@ -290,20 +414,6 @@ body::before {
     font-size: .65rem;
     letter-spacing: 2px;
     margin-top: 13px;
-}
-
-.bottom-message {
-    text-align: center;
-    margin-top: 100px;
-    padding-top: 35px;
-    border-top: 1px solid var(--border);
-}
-
-.bottom-message p {
-    color: var(--muted);
-    font-size: .65rem;
-    letter-spacing: 3px;
-    line-height: 2.2;
 }
 
 #trilogy-page footer {
@@ -326,8 +436,21 @@ body::before {
 }
 
 #album-page .brand {
+    display: inline-block;
     font: 800 1.2rem Syne, sans-serif;
     letter-spacing: 3px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+#album-page .brand:hover,
+#album-page .brand:focus-visible {
+    color: var(--red);
 }
 
 #album-page .brand span {
@@ -466,6 +589,26 @@ body::before {
 
 #locked-view h1 {
     font-size: clamp(2.5rem,8vw,5rem);
+    color: var(--red);
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--red);
+    box-shadow: 0 0 14px rgba(229,9,20,.45);
+    animation: locked-border-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes locked-border-pulse {
+    50% {
+        border-color: rgba(229,9,20,.2);
+        box-shadow: 0 0 4px rgba(229,9,20,.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #locked-view h1,
+    #trilogy-page h1 {
+        animation: none;
+    }
 }
 
 #locked-view p {
@@ -485,16 +628,27 @@ body::before {
     margin-top: 25px;
 }
 
-.locked-cover {
+.locked-cover-frame {
     width: min(320px, 75vw);
     aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin: 25px auto 30px;
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 0 35px rgba(255,255,255,.08);
+}
+
+.locked-cover {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     filter: grayscale(100%) brightness(.55);
     opacity: .8;
     display: block;
-    margin: 25px auto 30px;
-    border: 1px solid rgba(255,255,255,.2);
-    box-shadow: 0 0 35px rgba(255,255,255,.08);
+}
+
+.locked-cover-frame.future .locked-cover {
+    filter: grayscale(100%) brightness(.55) blur(6px);
+    transform: scale(1.06);
 }
 
 #album-page footer {
@@ -525,6 +679,27 @@ body::before {
     font-family: 'Space Mono', monospace;
     font-size: .7rem;
     cursor: pointer;
+}
+
+#audio-toggle {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    z-index: 1001;
+    padding: 10px 15px;
+    background: rgba(5,5,5,.85);
+    color: var(--text);
+    border: 1px solid var(--red);
+    font: 700 .65rem 'Space Mono', monospace;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color .2s, box-shadow .2s;
+}
+
+#audio-toggle:hover,
+#audio-toggle:focus-visible {
+    color: var(--red);
+    box-shadow: 0 0 12px rgba(229,9,20,.4);
 }
 
 @media(max-width:750px) {
@@ -618,7 +793,10 @@ body::before {
 <div id="trilogy-page" hidden>
 
     <header>
-        <div class="header-logo">M<span>4</span>NU</div>
+        <button id="menu-trigger" class="header-logo menu-trigger" type="button"
+                aria-controls="site-menu" aria-expanded="false">
+            M<span>4</span>NU
+        </button>
         <div class="header-label">THE TRILOGY / 2026—2027</div>
     </header>
 
@@ -626,7 +804,7 @@ body::before {
 
         <div class="intro">
             <h1>THE TRILOGY</h1>
-            <p class="subtitle">SELEZIONA UN CAPITOLO PER CONTINUARE.</p>
+            <p class="subtitle">SELEZIONA UN CAPITOLO PER CONTINUARE</p>
         </div>
 
         <div class="albums">
@@ -675,11 +853,6 @@ body::before {
 
         </div>
 
-        <div class="bottom-message">
-            <p>OGNI CAPITOLO HA UNA DATA.</p>
-            <p>OGNI DATA NASCONDE UNA STORIA.</p>
-        </div>
-
     </main>
 
     <footer>
@@ -688,12 +861,31 @@ body::before {
 
 </div>
 
+<button id="menu-backdrop" class="menu-backdrop" type="button"
+        aria-label="Chiudi menu"></button>
+
+<aside id="site-menu" class="site-menu" aria-label="Menu principale" aria-hidden="true">
+    <div class="site-menu-header">
+        <span class="site-menu-label">NAVIGAZIONE</span>
+        <button id="menu-close" class="site-menu-close" type="button"
+                aria-label="Chiudi menu">×</button>
+    </div>
+    <nav>
+        <a id="menu-trilogy" href="?">THE TRILOGY</a>
+        <a href="https://www.youtube.com/@PRODM0NS73R"
+           target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+        <a href="https://www.tiktok.com/@m_4n.u?_r=1&amp;_t=ZG-9BmmhBg0hpR"
+           target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
+    </nav>
+</aside>
+
 <!-- PAGINA ALBUM -->
 
 <div id="album-page" hidden>
 
     <header class="topbar">
-        <div class="brand">M<span>4</span>NU</div>
+        <button class="brand menu-trigger" type="button"
+                aria-controls="site-menu" aria-expanded="false">M<span>4</span>NU</button>
 
         <button class="back" id="back-to-trilogy">
             ← TORNA ALLA TRILOGIA
@@ -706,12 +898,14 @@ body::before {
 
         <p class="eyebrow">ACCESSO NON ANCORA AUTORIZZATO</p>
 
-        <img
-            id="locked-cover"
-            class="locked-cover"
-            src=""
-            alt="Copertina album non ancora pubblicato"
-        >
+        <div id="locked-cover-frame" class="locked-cover-frame">
+            <img
+                id="locked-cover"
+                class="locked-cover"
+                src=""
+                alt="Copertina album non ancora pubblicato"
+            >
+        </div>
 
         <h1 id="locked-title">ALBUM BLOCCATO</h1>
 
@@ -769,7 +963,8 @@ body::before {
     </main>
 
     <footer>
-        <div class="brand">M<span>4</span>NU</div>
+        <button class="brand menu-trigger" type="button"
+                aria-controls="site-menu" aria-expanded="false">M<span>4</span>NU</button>
         <p>TUTTI I DIRITTI RISERVATI © 2026—2027</p>
     </footer>
 
@@ -779,6 +974,7 @@ body::before {
 
 <button id="debug-button" hidden>TEST SBLOCCO</button>
 <button id="debug-toggle" hidden>TEST SBLOCCO</button>
+<button id="audio-toggle" type="button" aria-pressed="true">♫ MUSICA ON</button>
 
 <script>
 /* CONFIGURAZIONE */
@@ -827,7 +1023,7 @@ Non so dove finirà questo viaggio. So soltanto che, una volta iniziato, non pos
         title: "DELIRIO",
         chapter: "CAPITOLO II",
         date: "25 / 12 / 2026",
-        release: "2026-12-25T00:00:00+01:00",
+        release: "2026-12-25T14:00:00+01:00",
         cover: "delirio.png",
         tracks: ["TRACKLIST IN ARRIVO"],
         story: "La storia di DELIRIO verrà rivelata il 25 dicembre. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
@@ -837,11 +1033,17 @@ Non so dove finirà questo viaggio. So soltanto che, una volta iniziato, non pos
         title: "YHAN",
         chapter: "CAPITOLO III",
         date: "25 / 01 / 2027",
-        release: "2027-01-25T00:00:00+01:00",
+        release: "2027-01-25T14:00:00+01:00",
         cover: "yhan.png",
         tracks: ["TRACKLIST IN ARRIVO"],
         story: "La storia di YHAN verrà rivelata il 25 gennaio. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
     }
+};
+
+const previousAlbums = {
+    sicario: null,
+    delirio: "sicario",
+    yhan: "delirio"
 };
 
 /* ELEMENTI */
@@ -862,9 +1064,18 @@ const albumContent = document.getElementById("album-content");
 
 const debugButton = document.getElementById("debug-button");
 const debugToggle = document.getElementById("debug-toggle");
+const audioToggle = document.getElementById("audio-toggle");
+const menuTrigger = document.getElementById("menu-trigger");
+const siteMenu = document.getElementById("site-menu");
+const menuBackdrop = document.getElementById("menu-backdrop");
+const menuClose = document.getElementById("menu-close");
+const menuTriggers = document.querySelectorAll(".menu-trigger");
 
 let currentAlbum = null;
+let currentAlbumKey = null;
 let debugUnlocked = false;
+let musicEnabled = true;
+let activeMenuTrigger = null;
 
 const debugMode =
     new URLSearchParams(location.search).get("debug") === "1";
@@ -875,17 +1086,45 @@ backgroundAudio.volume = 0.35;
 vinylAudio.volume = 0.45;
 
 function startVinyl() {
-    vinylAudio.play().catch(() => {});
+    if (!musicEnabled) return;
+
+    vinylAudio.play().catch(() => {
+        console.log("Il browser ha bloccato l'avvio automatico dell'audio.");
+    });
 }
 
 function startBackgroundAudio() {
     vinylAudio.pause();
     vinylAudio.currentTime = 0;
 
+    if (!musicEnabled) return;
+
     backgroundAudio.play().catch(() => {
         console.log("Il browser ha bloccato l'avvio automatico dell'audio.");
     });
 }
+
+function updateMusicButton() {
+    audioToggle.textContent = musicEnabled ? "♫ MUSICA ON" : "♫ MUSICA OFF";
+    audioToggle.setAttribute("aria-pressed", String(musicEnabled));
+}
+
+audioToggle.addEventListener("click", function() {
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+        if (sessionStorage.getItem("m4nu_access") === "granted") {
+            startBackgroundAudio();
+        } else {
+            startVinyl();
+        }
+    } else {
+        vinylAudio.pause();
+        backgroundAudio.pause();
+    }
+
+    updateMusicButton();
+});
 
 /* LOGIN */
 
@@ -934,6 +1173,52 @@ function navigateToTrilogy() {
 
     renderCurrentRoute();
 }
+
+function setMenuOpen(open, restoreFocus, trigger) {
+    if (open && trigger) {
+        activeMenuTrigger = trigger;
+    }
+
+    siteMenu.classList.toggle("open", open);
+    menuBackdrop.classList.toggle("open", open);
+    siteMenu.setAttribute("aria-hidden", String(!open));
+    menuTriggers.forEach(menuTrigger => {
+        menuTrigger.setAttribute("aria-expanded", String(open));
+    });
+
+    if (open) {
+        menuClose.focus();
+    } else if (restoreFocus && activeMenuTrigger) {
+        activeMenuTrigger.focus();
+    }
+}
+
+menuTriggers.forEach(trigger => {
+    trigger.addEventListener("click", function() {
+        setMenuOpen(true, false, this);
+    });
+});
+
+menuClose.addEventListener("click", function() {
+    setMenuOpen(false, true);
+});
+
+menuBackdrop.addEventListener("click", function() {
+    setMenuOpen(false, true);
+});
+
+document.getElementById("menu-trilogy").addEventListener("click", function(event) {
+    event.preventDefault();
+    navigateToTrilogy();
+    setMenuOpen(false, false);
+    menuTrigger.focus();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && siteMenu.classList.contains("open")) {
+        setMenuOpen(false, true);
+    }
+});
 
 document.querySelectorAll(".album-card").forEach(card => {
     card.addEventListener("click", function(event) {
@@ -991,6 +1276,7 @@ function showTrilogyPage() {
 }
 
 function showAlbumPage(key) {
+    currentAlbumKey = key;
     currentAlbum = albums[key];
 
     trilogyPage.hidden = true;
@@ -1031,18 +1317,14 @@ function formatCountdown(date) {
 function updateCards() {
     const now = Date.now();
 
-    const previousAlbums = {
-        sicario: null,
-        delirio: "sicario",
-        yhan: "delirio"
-    };
-
     Object.entries(albums).forEach(([key, album]) => {
         const card = document.getElementById("card-" + key);
         const status = document.getElementById("status-" + key);
         const count = document.getElementById("count-" + key);
+        const title = card && card.querySelector(".card-title");
+        const cover = card && card.querySelector("img");
 
-        if (!card || !status || !count) return;
+        if (!card || !status || !count || !title || !cover) return;
 
         const releaseTime = new Date(album.release).getTime();
 
@@ -1059,6 +1341,18 @@ function updateCards() {
         // Rimuove e assegna le classi corrette
         card.classList.toggle("locked", !unlocked && previousReleased);
         card.classList.toggle("future", !previousReleased);
+
+        if (unlocked) {
+            title.textContent = album.title;
+        } else {
+            const stars = document.createElement("span");
+            stars.className = "masked-stars";
+            stars.textContent = "*".repeat(album.title.length - 1);
+            title.replaceChildren(document.createTextNode(album.title.charAt(0)), stars);
+        }
+        cover.alt = unlocked
+            ? "Copertina " + album.title
+            : "Copertina di un album non ancora pubblicato";
 
         // Testi delle copertine
         status.textContent = unlocked
@@ -1140,16 +1434,22 @@ function updateLock() {
     lockedView.hidden = false;
     albumContent.hidden = true;
 
-    document.title = "M4NU — " + currentAlbum.title + " / LOCKED";
+    document.title = "M4NU — CAPITOLO BLOCCATO";
 
     const lockedCover = document.getElementById("locked-cover");
+    const previousAlbum = previousAlbums[currentAlbumKey];
+    const previousReleased =
+        previousAlbum === null ||
+        Date.now() >= new Date(albums[previousAlbum].release).getTime();
+
+    document.getElementById("locked-cover-frame")
+        .classList.toggle("future", !previousReleased);
 
     lockedCover.src = currentAlbum.cover;
-    lockedCover.alt =
-        "Copertina di " + currentAlbum.title + " non ancora pubblicato";
+    lockedCover.alt = "Copertina di un album non ancora pubblicato";
 
     document.getElementById("locked-title").textContent =
-        currentAlbum.title;
+        "ATTENDI";
 
     const seconds = Math.floor(left / 1000);
     const days = Math.floor(seconds / 86400);
@@ -1199,7 +1499,7 @@ window.addEventListener("load", function() {
         loginScreen.hidden = true;
         renderCurrentRoute();
 
-        backgroundAudio.play().catch(() => {});
+        startBackgroundAudio();
     } else {
         startVinyl();
     }
