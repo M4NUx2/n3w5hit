@@ -396,6 +396,16 @@ body::before {
 .card-title {
     font: 800 1.8rem Syne, sans-serif;
     letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    min-height: 2.2rem;
+    line-height: 1.2;
+}
+
+#card-yhan .card-title {
+    font-size: clamp(.85rem, 2.4vw, 1.4rem);
+    letter-spacing: .5px;
+    white-space: nowrap;
 }
 
 .card-title .masked-stars {
@@ -493,6 +503,11 @@ body::before {
     font: 800 clamp(3rem,10vw,6.5rem)/1 Syne, sans-serif;
     letter-spacing: -2px;
     margin: 18px 0;
+}
+
+#album-page #album-title {
+    font-size: clamp(1.6rem, 8.5vw, 6.5rem);
+    white-space: nowrap;
 }
 
 #album-page .date {
@@ -835,13 +850,13 @@ body::before {
 
             <a class="album-card" href="?album=yhan" data-album="yhan" id="card-yhan">
                 <div class="cover-wrap">
-                    <img src="yhan.png" alt="Copertina YHAN">
+                    <img src="yhan.png" alt="Copertina DOLCE VITA">
                     <div class="cover-status">
                         <span class="status-label" id="status-yhan">CAPITOLO III</span>
                     </div>
                 </div>
                 <div class="card-info">
-                    <div class="card-title">YHAN</div>
+                    <div class="card-title">DOLCE VITA</div>
                     <div class="card-date">25 / 01 / 2027</div>
                     <div class="card-countdown" id="count-yhan"></div>
                 </div>
@@ -1022,18 +1037,18 @@ Non so dove finirà questo viaggio. So soltanto che, una volta iniziato, non pos
         date: "25 / 12 / 2026",
         release: "2026-12-25T14:00:00+01:00",
         cover: "delirio.png",
-        tracks: ["TRACKLIST IN ARRIVO"],
+        tracks: Array(14).fill("—"),
         story: "La storia di DELIRIO verrà rivelata il 25 dicembre. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
     },
 
     yhan: {
-        title: "YHAN",
+        title: "DOLCE VITA",
         chapter: "CAPITOLO III",
         date: "25 / 01 / 2027",
         release: "2027-01-25T14:00:00+01:00",
         cover: "yhan.png",
-        tracks: ["TRACKLIST IN ARRIVO"],
-        story: "La storia di YHAN verrà rivelata il 25 gennaio. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
+        tracks: Array(14).fill("—"),
+        story: "La storia di DOLCE VITA verrà rivelata il 25 gennaio. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
     }
 };
 
