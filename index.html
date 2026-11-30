@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M4NU — THE TRILOGY</title>
+<title>M4NU</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +16,18 @@
     --text: #f2f2f2;
     --muted: #888;
     --red: #e50914;
-    --border: rgba(255,255,255,.15);
+    --border: rgba(229,9,20,.45);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
 }
 
 body {
@@ -114,7 +119,8 @@ body::before {
     border-color: var(--red);
 }
 
-#login-button {
+#login-button,
+#returning-button {
     width: 100%;
     margin-top: 12px;
     padding: 17px;
@@ -124,6 +130,13 @@ body::before {
     font: 700 .7rem 'Space Mono', monospace;
     letter-spacing: 3px;
     cursor: pointer;
+    transition: background-color .2s, box-shadow .2s;
+}
+
+#login-button:hover,
+#returning-button:hover {
+    background: #ff2633;
+    box-shadow: 0 0 18px rgba(229,9,20,.35);
 }
 
 #login-error {
@@ -292,6 +305,9 @@ body::before {
     padding: 12px 24px;
     border: 1px solid var(--red);
     animation: trilogy-border-pulse 2.4s ease-in-out infinite;
+    text-shadow:
+        4px 4px 0 rgba(229, 9, 20, .35),
+        8px 8px 18px rgba(229, 9, 20, .65);
 }
 
 @keyframes trilogy-border-pulse {
@@ -314,7 +330,8 @@ body::before {
 
 .albums {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(280px, 520px);
+    justify-content: center;
     gap: 30px;
 }
 
@@ -323,6 +340,10 @@ body::before {
     color: inherit;
     text-decoration: none;
     min-width: 0;
+}
+
+.album-card:focus-visible {
+    outline-offset: 6px;
 }
 
 .cover-wrap {
@@ -354,7 +375,8 @@ body::before {
 /* ALBUM IN ARRIVO */
 
 .album-card.locked img {
-    filter: grayscale(1) brightness(.35);
+    filter: grayscale(1) brightness(.18) blur(12px);
+    transform: scale(1.08);
 }
 
 /* ALBUM FUTURO: MOLTO SFUOCATO */
@@ -400,12 +422,10 @@ body::before {
     align-items: center;
     min-height: 2.2rem;
     line-height: 1.2;
-}
-
-#card-yhan .card-title {
-    font-size: clamp(.85rem, 2.4vw, 1.4rem);
-    letter-spacing: .5px;
-    white-space: nowrap;
+    color: var(--red);
+    text-shadow:
+        4px 4px 0 rgba(229, 9, 20, .35),
+        8px 8px 18px rgba(229, 9, 20, .65);
 }
 
 .card-title .masked-stars {
@@ -501,12 +521,24 @@ body::before {
 
 #album-page h1 {
     font: 800 clamp(3rem,10vw,6.5rem)/1 Syne, sans-serif;
+    color: var(--red);
     letter-spacing: -2px;
     margin: 18px 0;
+    text-shadow:
+        4px 4px 0 rgba(229, 9, 20, .35),
+        8px 8px 18px rgba(229, 9, 20, .65);
 }
 
 #album-page #album-title {
+    color: var(--red);
     font-size: clamp(1.6rem, 8.5vw, 6.5rem);
+    font-weight: 800;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: clamp(-8px, -0.02em, -2px);
+    text-transform: uppercase;
+    text-shadow:
+        4px 4px 0 rgba(229, 9, 20, .35),
+        8px 8px 18px rgba(229, 9, 20, .65);
     white-space: nowrap;
 }
 
@@ -533,21 +565,41 @@ body::before {
 
 #album-page section h2 {
     font: 800 clamp(1.8rem,5vw,3rem) Syne, sans-serif;
+    color: var(--red);
     letter-spacing: 2px;
     margin: 12px 0 30px;
+    text-shadow:
+        4px 4px 0 rgba(229, 9, 20, .35),
+        8px 8px 18px rgba(229, 9, 20, .65);
 }
 
 #album-page .tracklist {
-    border-top: 1px solid rgba(229,9,20,.5);
+    position: relative;
+    padding-top: 18px;
+}
+
+#album-page .tracklist::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    right: 0;
+    left: 0;
+    border-top: 1px solid rgba(255,255,255,.15);
 }
 
 #album-page .track {
     display: grid;
     grid-template-columns: 50px 1fr;
+    gap: 12px;
     padding: 17px 10px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(255,255,255,.15);
     font-size: .85rem;
     letter-spacing: 2px;
+    transition: background-color .2s;
+}
+
+#album-page .track:hover {
+    background: rgba(229,9,20,.06);
 }
 
 #album-page .track span:first-child {
@@ -562,6 +614,10 @@ body::before {
     line-height: 2.2;
     letter-spacing: 1px;
     white-space: pre-line;
+}
+
+#release-copy {
+    margin-bottom: 30px;
 }
 
 #album-page .platforms a {
@@ -643,7 +699,7 @@ body::before {
     aspect-ratio: 1 / 1;
     overflow: hidden;
     margin: 25px auto 30px;
-    border: 1px solid rgba(255,255,255,.2);
+    border: 1px solid var(--red);
     box-shadow: 0 0 35px rgba(255,255,255,.08);
 }
 
@@ -651,14 +707,15 @@ body::before {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(100%) brightness(.55);
+    filter: grayscale(100%) brightness(.18) blur(12px);
+    transform: scale(1.08);
     opacity: .8;
     display: block;
 }
 
 .locked-cover-frame.future .locked-cover {
-    filter: grayscale(100%) brightness(.55) blur(6px);
-    transform: scale(1.06);
+    filter: grayscale(100%) brightness(.18) blur(12px);
+    transform: scale(1.08);
 }
 
 #album-page footer {
@@ -694,16 +751,20 @@ body::before {
 #audio-toggle {
     position: fixed;
     bottom: 15px;
-    left: 15px;
+    right: 15px;
     z-index: 1001;
-    padding: 10px 15px;
-    background: rgba(5,5,5,.85);
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(5,5,5,.92);
     color: var(--text);
     border: 1px solid var(--red);
-    font: 700 .65rem 'Space Mono', monospace;
-    letter-spacing: 1px;
+    font: 700 1rem 'Space Mono', monospace;
     cursor: pointer;
     transition: color .2s, box-shadow .2s;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 18px rgba(0,0,0,.45);
 }
 
 #audio-toggle:hover,
@@ -718,7 +779,7 @@ body::before {
     }
 
     .albums {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 480px);
         max-width: 480px;
         margin: auto;
         gap: 35px;
@@ -742,21 +803,64 @@ body::before {
 }
 
 @media(max-width:600px) {
+    #trilogy-page main {
+        padding: 55px 18px 65px;
+    }
+
+    #trilogy-page h1 {
+        font-size: clamp(2.5rem, 11vw, 4rem);
+        letter-spacing: -2px;
+        padding: 10px 15px;
+    }
+
+    .subtitle {
+        max-width: 32ch;
+        margin: 0 auto;
+        font-size: .62rem;
+        line-height: 1.8;
+        letter-spacing: 2px;
+    }
+
     #album-page .topbar {
         padding: 22px 18px;
+        gap: 12px;
     }
 
     #album-page .back {
         font-size: .6rem;
+        text-align: right;
     }
 
     #album-page main {
         padding: 45px 20px 70px;
     }
 
+    #album-page section {
+        padding: 40px 0;
+    }
+
+    #album-page section h2 {
+        font-size: clamp(1.35rem, 7vw, 2rem);
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+        text-shadow:
+            2px 2px 0 rgba(229, 9, 20, .35),
+            4px 8px 14px rgba(229, 9, 20, .5);
+    }
+
     #album-page .track {
         font-size: .72rem;
         grid-template-columns: 40px 1fr;
+        gap: 8px;
+        padding: 15px 6px;
+        letter-spacing: 1px;
+    }
+
+    #audio-toggle {
+        right: 12px;
+        bottom: 12px;
+        width: 42px;
+        height: 42px;
     }
 }
 </style>
@@ -780,7 +884,7 @@ body::before {
 <div id="login-screen">
     <div class="login-content">
         <div class="logo">M<span>4</span>NU</div>
-        <p class="login-label">ACCESSO RISERVATO</p>
+        <p class="login-label" id="login-label">ACCESSO RISERVATO</p>
 
         <form id="login-form">
             <input
@@ -794,12 +898,14 @@ body::before {
             <button id="login-button" type="submit">ENTRA</button>
         </form>
 
+        <button id="returning-button" type="button" hidden>ACCEDI</button>
+
         <p id="login-error" role="alert"></p>
-        <p class="login-footer">M4NU © 2026—2027</p>
+        <p class="login-footer">M4NU © 2026</p>
     </div>
 </div>
 
-<!-- HOMEPAGE / TRILOGIA -->
+<!-- HOMEPAGE / ANNUNCIO SICARIO -->
 
 <div id="trilogy-page" hidden>
 
@@ -808,14 +914,15 @@ body::before {
                 aria-controls="site-menu" aria-expanded="false">
             M<span>4</span>NU
         </button>
-        <div class="header-label">THE TRILOGY / 2026—2027</div>
+        <div class="header-label">12.12.2026</div>
     </header>
 
     <main>
 
         <div class="intro">
-            <h1>THE TRILOGY</h1>
-            <p class="subtitle">SELEZIONA UN CAPITOLO PER CONTINUARE</p>
+            <p class="eyebrow">NUOVO ALBUM</p>
+            <h1 id="trilogy-status">12.12.26</h1>
+            <p class="subtitle" id="trilogy-subtitle">12 / 12 / 2026</p>
         </div>
 
         <div class="albums">
@@ -824,41 +931,13 @@ body::before {
                 <div class="cover-wrap">
                     <img src="sicario.png" alt="Copertina SICARIO">
                     <div class="cover-status">
-                        <span class="status-label" id="status-sicario">CAPITOLO I</span>
+                        <span class="status-label" id="status-sicario"></span>
                     </div>
                 </div>
                 <div class="card-info">
                     <div class="card-title">SICARIO</div>
-                    <div class="card-date">05 / 12 / 2026</div>
+                    <div class="card-date">12 / 12 / 2026</div>
                     <div class="card-countdown" id="count-sicario"></div>
-                </div>
-            </a>
-
-            <a class="album-card" href="?album=delirio" data-album="delirio" id="card-delirio">
-                <div class="cover-wrap">
-                    <img src="delirio.png" alt="Copertina DELIRIO">
-                    <div class="cover-status">
-                        <span class="status-label" id="status-delirio">CAPITOLO II</span>
-                    </div>
-                </div>
-                <div class="card-info">
-                    <div class="card-title">DELIRIO</div>
-                    <div class="card-date">25 / 12 / 2026</div>
-                    <div class="card-countdown" id="count-delirio"></div>
-                </div>
-            </a>
-
-            <a class="album-card" href="?album=yhan" data-album="yhan" id="card-yhan">
-                <div class="cover-wrap">
-                    <img src="yhan.png" alt="Copertina DOLCE VITA">
-                    <div class="cover-status">
-                        <span class="status-label" id="status-yhan">CAPITOLO III</span>
-                    </div>
-                </div>
-                <div class="card-info">
-                    <div class="card-title">DOLCE VITA</div>
-                    <div class="card-date">25 / 01 / 2027</div>
-                    <div class="card-countdown" id="count-yhan"></div>
                 </div>
             </a>
 
@@ -867,7 +946,7 @@ body::before {
     </main>
 
     <footer>
-        M4NU — TUTTI I DIRITTI RISERVATI © 2026—2027
+        TUTTI I DIRITTI RISERVATI © 2026
     </footer>
 
 </div>
@@ -882,10 +961,10 @@ body::before {
                 aria-label="Chiudi menu">×</button>
     </div>
     <nav>
-        <a id="menu-trilogy" href="?">THE TRILOGY</a>
+        <a id="menu-trilogy" href="?">S******</a>
         <a href="https://www.youtube.com/@PRODM0NS73R"
            target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
-        <a href="https://www.tiktok.com/@m_4n.u?_r=1&amp;_t=ZG-9BmmhBg0hpR"
+        <a href="https://www.tiktok.com/@msd_klan?_r=1&amp;_t=ZG-9Bq8YeUu8xN"
            target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
     </nav>
 </aside>
@@ -899,7 +978,7 @@ body::before {
                 aria-controls="site-menu" aria-expanded="false">M<span>4</span>NU</button>
 
         <button class="back" id="back-to-trilogy">
-            ← TORNA ALLA TRILOGIA
+            ← TORNA ALL'ANNUNCIO
         </button>
     </header>
 
@@ -919,17 +998,16 @@ body::before {
             >
         </div>
 
-        <h1 id="locked-title">ALBUM BLOCCATO</h1>
+        <h1 id="locked-title">S******</h1>
 
         <p>
-            QUESTO CAPITOLO NON È ANCORA STATO RIVELATO<br>
             TORNA QUANDO IL COUNTDOWN SARÀ TERMINATO
         </p>
 
         <div class="timer" id="locked-timer">00:00:00</div>
 
         <button class="back" id="back-from-locked">
-            ← TORNA ALLA TRILOGIA
+            ← TORNA ALL'ANNUNCIO
         </button>
 
     </div>
@@ -939,9 +1017,9 @@ body::before {
     <main id="album-content" hidden>
 
         <div class="hero">
-            <p class="eyebrow" id="chapter">CAPITOLO I</p>
+            <p class="eyebrow" id="chapter">ALBUM</p>
             <h1 id="album-title">SICARIO</h1>
-            <p class="date" id="album-date">05 / 12 / 2026</p>
+            <p class="date" id="album-date">12 / 12 / 2026</p>
 
             <img class="cover" id="album-cover" src="sicario.png" alt="Copertina album">
         </div>
@@ -952,15 +1030,10 @@ body::before {
         </section>
 
         <section>
-            <h2>STORIA</h2>
-            <div class="story" id="album-story"></div>
-        </section>
-
-        <section>
-            <h2>PREMIÈRE</h2>
+            <h2>PREMIÈRE: 21:00</h2>
 
             <p class="story" id="release-copy">
-                ATTIVA LA CAMPANELLA PER NON PERDERTI IL PROGETTO.
+                ATTIVA LA CAMPANELLA
             </p>
 
             <div class="platforms">
@@ -977,7 +1050,7 @@ body::before {
     <footer>
         <button class="brand menu-trigger" type="button"
                 aria-controls="site-menu" aria-expanded="false">M<span>4</span>NU</button>
-        <p>TUTTI I DIRITTI RISERVATI © 2026—2027</p>
+        <p>TUTTI I DIRITTI RISERVATI © 2026</p>
     </footer>
 
 </div>
@@ -986,7 +1059,8 @@ body::before {
 
 <button id="debug-button" hidden>TEST SBLOCCO</button>
 <button id="debug-toggle" hidden>TEST SBLOCCO</button>
-<button id="audio-toggle" type="button" aria-pressed="true">♫ MUSICA ON</button>
+<button id="audio-toggle" type="button" aria-label="Disattiva musica"
+        title="Disattiva musica" aria-pressed="true">♫</button>
 
 <script>
 /* CONFIGURAZIONE */
@@ -996,66 +1070,34 @@ const PASSWORD = "n3w5hit";
 const albums = {
     sicario: {
         title: "SICARIO",
-        chapter: "CAPITOLO I",
-        date: "05 / 12 / 2026",
-        release: "2026-12-05T14:00:00+01:00",
+        chapter: "ALBUM",
+        date: "12 / 12 / 2026",
+        release: "2026-12-12T14:00:00+01:00",
         cover: "sicario.png",
 
         tracks: [
             "-459.67 °F",
             "SAN PAUL GAULTIER",
-            "SICARIO",
             "RATTI SVIZZERI",
-            "DIVINA TRAGEDIA",
-            "PIAGA",
-            "ALASKA",
             "OCCHI + ROSSI",
-            "CARTE FALSE",
-            "OCEAN DRIVE",
-            "NEW JERSEY",
-            "BLURAY",
+            "SICARIO",
+            "IPNOSI",
+            "ROT13",
+            "LUTTO NAZIONALE",
+            "DELIRIO",
+            "MEZZALUNA",
+            "MONDO PERSO",
+            "GINEVRA",
+            "UNIQUO",
             "IDROGENO",
-            "MORTE DI UNA STELLA",
+            "AMEN",
         ],
 
-        story: `COS'È: SICARIO?
-
-SICARIO è il racconto di un viaggio dentro il caos. Un mondo fatto di illusioni, tradimenti, ambizione e contraddizioni, in cui ogni scelta ha un prezzo e niente è davvero come sembra.
-
-Attraverso queste tracce racconto ciò che vedo, ciò che vivo e ciò che mi attraversa. Mi muovo tra realtà e finzione, tra eccessi e vuoti, tra persone di cui fidarmi e promesse destinate a crollare.
-
-Cerco qualcosa, ma non so più distinguere se si tratti di potere, redenzione o semplicemente una via di fuga. Ogni esperienza lascia un segno, ogni errore diventa parte del percorso e ogni certezza sembra destinata a dissolversi.
-
-SICARIO è il mio modo di dare forma a tutto questo. Non cerco di giustificarmi né di trovare risposte. Racconto le contraddizioni, le ossessioni e le conseguenze delle mie scelte.
-
-Non so dove finirà questo viaggio. So soltanto che, una volta iniziato, non posso più fingere di essere quello di prima.`
-    },
-
-    delirio: {
-        title: "DELIRIO",
-        chapter: "CAPITOLO II",
-        date: "25 / 12 / 2026",
-        release: "2026-12-25T14:00:00+01:00",
-        cover: "delirio.png",
-        tracks: Array(14).fill("—"),
-        story: "La storia di DELIRIO verrà rivelata il 25 dicembre. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
-    },
-
-    yhan: {
-        title: "DOLCE VITA",
-        chapter: "CAPITOLO III",
-        date: "25 / 01 / 2027",
-        release: "2027-01-25T14:00:00+01:00",
-        cover: "yhan.png",
-        tracks: Array(14).fill("—"),
-        story: "La storia di DOLCE VITA verrà rivelata il 25 gennaio. Questo capitolo avrà una pagina dedicata, che potrai aggiornare inserendo qui il concept definitivo, la tracklist e tutte le informazioni del progetto."
     }
 };
 
 const previousAlbums = {
-    sicario: null,
-    delirio: "sicario",
-    yhan: "delirio"
+    sicario: null
 };
 
 /* ELEMENTI */
@@ -1070,6 +1112,8 @@ const backgroundAudio = document.getElementById("background-audio");
 const loginForm = document.getElementById("login-form");
 const passwordInput = document.getElementById("password-input");
 const loginError = document.getElementById("login-error");
+const loginLabel = document.getElementById("login-label");
+const returningButton = document.getElementById("returning-button");
 
 const lockedView = document.getElementById("locked-view");
 const albumContent = document.getElementById("album-content");
@@ -1088,9 +1132,21 @@ let currentAlbumKey = null;
 let debugUnlocked = false;
 let musicEnabled = true;
 let activeMenuTrigger = null;
+let entryConfirmed = false;
 
 const debugMode =
     new URLSearchParams(location.search).get("debug") === "1";
+
+function hasSiteAccess() {
+    if (localStorage.getItem("m4nu_access") === "granted") return true;
+
+    if (sessionStorage.getItem("m4nu_access") === "granted") {
+        localStorage.setItem("m4nu_access", "granted");
+        return true;
+    }
+
+    return false;
+}
 
 function preventLockedCoverActions(event) {
     if (!(event.target instanceof Element)) return;
@@ -1137,7 +1193,11 @@ function startBackgroundAudio() {
 }
 
 function updateMusicButton() {
-    audioToggle.textContent = musicEnabled ? "♫ MUSICA ON" : "♫ MUSICA OFF";
+    audioToggle.textContent = "♫";
+    audioToggle.setAttribute("aria-label", musicEnabled
+        ? "Disattiva musica"
+        : "Attiva musica");
+    audioToggle.title = musicEnabled ? "Disattiva musica" : "Attiva musica";
     audioToggle.setAttribute("aria-pressed", String(musicEnabled));
 }
 
@@ -1145,7 +1205,7 @@ audioToggle.addEventListener("click", function() {
     musicEnabled = !musicEnabled;
 
     if (musicEnabled) {
-        if (sessionStorage.getItem("m4nu_access") === "granted") {
+        if (entryConfirmed) {
             startBackgroundAudio();
         } else {
             startVinyl();
@@ -1161,7 +1221,8 @@ audioToggle.addEventListener("click", function() {
 /* LOGIN */
 
 function enterSite() {
-    sessionStorage.setItem("m4nu_access", "granted");
+    localStorage.setItem("m4nu_access", "granted");
+    entryConfirmed = true;
 
     loginScreen.hidden = true;
 
@@ -1182,6 +1243,8 @@ loginForm.addEventListener("submit", function(event) {
         passwordInput.focus();
     }
 });
+
+returningButton.addEventListener("click", enterSite);
 
 /* NAVIGAZIONE */
 
@@ -1241,7 +1304,7 @@ menuBackdrop.addEventListener("click", function() {
 
 document.getElementById("menu-trilogy").addEventListener("click", function(event) {
     event.preventDefault();
-    navigateToTrilogy();
+    navigateToAlbum("sicario");
     setMenuOpen(false, false);
     menuTrigger.focus();
 });
@@ -1279,7 +1342,7 @@ document.getElementById("back-from-locked")
     .addEventListener("click", navigateToTrilogy);
 
 window.addEventListener("popstate", function() {
-    if (sessionStorage.getItem("m4nu_access") === "granted") {
+    if (entryConfirmed) {
         renderCurrentRoute();
     }
 });
@@ -1287,7 +1350,7 @@ window.addEventListener("popstate", function() {
 /* GESTIONE SCHERMATE */
 
 function renderCurrentRoute() {
-    if (sessionStorage.getItem("m4nu_access") !== "granted") {
+    if (!entryConfirmed) {
         loginScreen.hidden = false;
         trilogyPage.hidden = true;
         albumPage.hidden = true;
@@ -1313,7 +1376,7 @@ function showTrilogyPage() {
     albumPage.hidden = true;
     trilogyPage.hidden = false;
 
-    document.title = "M4NU — THE TRILOGY";
+    document.title = "M4NU";
 
     updateCards();
 }
@@ -1359,6 +1422,7 @@ function formatCountdown(date) {
 
 function updateCards() {
     const now = Date.now();
+    let allReleased = true;
 
     Object.entries(albums).forEach(([key, album]) => {
         const card = document.getElementById("card-" + key);
@@ -1373,6 +1437,7 @@ function updateCards() {
 
         const unlocked =
             now >= releaseTime || debugUnlocked;
+        allReleased = allReleased && unlocked;
 
         const previousAlbum = previousAlbums[key];
 
@@ -1408,14 +1473,38 @@ function updateCards() {
         status.textContent = unlocked
             ? ""
             : previousReleased
-                ? "IN ARRIVO"
-                : "PROSSIMO CAPITOLO";
+                ? ""
+                : "";
 
         // Countdown
         count.textContent = unlocked
-            ? "ENTRA NEL CAPITOLO ↗"
+            ? "SCOPRI SICARIO ↗"
             : formatCountdown(new Date(album.release));
     });
+
+    const menuTrilogy = document.getElementById("menu-trilogy");
+    const sicario = albums.sicario;
+    const sicarioReleased =
+        now >= new Date(sicario.release).getTime() || debugUnlocked;
+
+    if (menuTrilogy) {
+        menuTrilogy.textContent = sicarioReleased
+            ? sicario.title
+            : sicario.title.charAt(0) + "*".repeat(sicario.title.length - 1);
+    }
+
+    const trilogyStatus = document.getElementById("trilogy-status");
+    const trilogySubtitle = document.getElementById("trilogy-subtitle");
+
+    if (trilogyStatus) {
+        trilogyStatus.textContent = allReleased ? "FUORI ORA" : "12.12.26";
+    }
+
+    if (trilogySubtitle) {
+        trilogySubtitle.textContent = allReleased
+            ? "12 / 12 / 2026 — DISPONIBILE ORA"
+            : "12 / 12 / 2026";
+    }
 }
 
 /* MOSTRA CONTENUTO ALBUM */
@@ -1462,10 +1551,6 @@ function showAlbumContent() {
         tracklist.appendChild(row);
     });
 
-    // STORIA
-
-    document.getElementById("album-story").textContent =
-        currentAlbum.story;
 }
 
 /* COUNTDOWN ALBUM */
@@ -1484,7 +1569,7 @@ function updateLock() {
     lockedView.hidden = false;
     albumContent.hidden = true;
 
-    document.title = "M4NU — CAPITOLO BLOCCATO";
+    document.title = "M4NU — SICARIO BLOCCATO";
 
     const lockedCover = document.getElementById("locked-cover");
     const previousAlbum = previousAlbums[currentAlbumKey];
@@ -1499,7 +1584,7 @@ function updateLock() {
     lockedCover.alt = "Copertina di un album non ancora pubblicato";
 
     document.getElementById("locked-title").textContent =
-        "ATTENDI";
+        "S******";
 
     const seconds = Math.floor(left / 1000);
     const days = Math.floor(seconds / 86400);
@@ -1545,14 +1630,15 @@ debugToggle.addEventListener("click", function() {
 /* AVVIO */
 
 window.addEventListener("load", function() {
-    if (sessionStorage.getItem("m4nu_access") === "granted") {
-        loginScreen.hidden = true;
-        renderCurrentRoute();
+    const returningVisitor = hasSiteAccess();
 
-        startBackgroundAudio();
-    } else {
-        startVinyl();
-    }
+    loginForm.hidden = returningVisitor;
+    returningButton.hidden = !returningVisitor;
+    loginLabel.textContent = returningVisitor
+        ? "BENTORNATO"
+        : "ACCESSO RISERVATO";
+
+    startVinyl();
 });
 
 /* AGGIORNAMENTO AUTOMATICO */
