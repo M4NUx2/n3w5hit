@@ -905,7 +905,7 @@ body::before {
     </div>
 </div>
 
-<!-- HOMEPAGE / ANNUNCIO SICARIO -->
+<!-- HOMEPAGE / ANNUNCIO ALBUM -->
 
 <div id="trilogy-page" hidden>
 
@@ -927,17 +927,17 @@ body::before {
 
         <div class="albums">
 
-            <a class="album-card" href="?album=sicario" data-album="sicario" id="card-sicario">
+            <a class="album-card" href="?album=sicario" data-album="album" id="card-album">
                 <div class="cover-wrap">
-                    <img src="sicario.png" alt="Copertina SICARIO">
+                    <img src="cover.png" alt="Copertina non ancora rivelata">
                     <div class="cover-status">
-                        <span class="status-label" id="status-sicario"></span>
+                        <span class="status-label" id="status-album"></span>
                     </div>
                 </div>
                 <div class="card-info">
-                    <div class="card-title">SICARIO</div>
+                    <div class="card-title">S******</div>
                     <div class="card-date">12 / 12 / 2026</div>
-                    <div class="card-countdown" id="count-sicario"></div>
+                    <div class="card-countdown" id="count-album"></div>
                 </div>
             </a>
 
@@ -1018,10 +1018,10 @@ body::before {
 
         <div class="hero">
             <p class="eyebrow" id="chapter">ALBUM</p>
-            <h1 id="album-title">SICARIO</h1>
+            <h1 id="album-title">S******</h1>
             <p class="date" id="album-date">12 / 12 / 2026</p>
 
-            <img class="cover" id="album-cover" src="sicario.png" alt="Copertina album">
+            <img class="cover" id="album-cover" src="cover.png" alt="Copertina album">
         </div>
 
         <section>
@@ -1068,19 +1068,20 @@ body::before {
 const PASSWORD = "n3w5hit";
 
 const albums = {
-    sicario: {
-        title: "SICARIO",
+    album: {
+        slug: "sicario",
+        title: String.fromCharCode(83, 73, 67, 65, 82, 73, 79),
         chapter: "ALBUM",
         date: "12 / 12 / 2026",
         release: "2026-12-12T14:00:00+01:00",
-        cover: "sicario.png",
+        cover: "cover.png",
 
         tracks: [
             "-459.67 °F",
             "SAN PAUL GAULTIER",
             "RATTI SVIZZERI",
             "OCCHI + ROSSI",
-            "SICARIO",
+            String.fromCharCode(83, 73, 67, 65, 82, 73, 79),
             "IPNOSI",
             "ROT13",
             "LUTTO NAZIONALE",
@@ -1097,7 +1098,7 @@ const albums = {
 };
 
 const previousAlbums = {
-    sicario: null
+    album: null
 };
 
 /* ELEMENTI */
@@ -1252,7 +1253,7 @@ function navigateToAlbum(key) {
     if (!albums[key]) return;
 
     const url = new URL(window.location.href);
-    url.searchParams.set("album", key);
+    url.searchParams.set("album", albums[key].slug);
 
     history.pushState({}, "", url);
 
@@ -1304,7 +1305,7 @@ menuBackdrop.addEventListener("click", function() {
 
 document.getElementById("menu-trilogy").addEventListener("click", function(event) {
     event.preventDefault();
-    navigateToAlbum("sicario");
+    navigateToAlbum("album");
     setMenuOpen(false, false);
     menuTrigger.focus();
 });
@@ -1364,9 +1365,12 @@ function renderCurrentRoute() {
 
     const params = new URLSearchParams(window.location.search);
     const requestedAlbum = params.get("album");
+    const requestedKey = Object.keys(albums).find(key =>
+        albums[key].slug === requestedAlbum
+    );
 
-    if (requestedAlbum && albums[requestedAlbum]) {
-        showAlbumPage(requestedAlbum);
+    if (requestedKey) {
+        showAlbumPage(requestedKey);
     } else {
         showTrilogyPage();
     }
@@ -1478,19 +1482,19 @@ function updateCards() {
 
         // Countdown
         count.textContent = unlocked
-            ? "SCOPRI SICARIO ↗"
+            ? "SCOPRI L'ALBUM ↗"
             : formatCountdown(new Date(album.release));
     });
 
     const menuTrilogy = document.getElementById("menu-trilogy");
-    const sicario = albums.sicario;
-    const sicarioReleased =
-        now >= new Date(sicario.release).getTime() || debugUnlocked;
+    const album = albums.album;
+    const albumReleased =
+        now >= new Date(album.release).getTime() || debugUnlocked;
 
     if (menuTrilogy) {
-        menuTrilogy.textContent = sicarioReleased
-            ? sicario.title
-            : sicario.title.charAt(0) + "*".repeat(sicario.title.length - 1);
+        menuTrilogy.textContent = albumReleased
+            ? album.title
+            : album.title.charAt(0) + "*".repeat(album.title.length - 1);
     }
 
     const trilogyStatus = document.getElementById("trilogy-status");
