@@ -29,6 +29,10 @@ body {
     color: var(--text);
     font-family: 'Space Mono', monospace;
     min-height: 100vh;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 #login-screen {
@@ -256,6 +260,18 @@ button:hover {
 
 
 <script>
+document.addEventListener("contextmenu", function(event) {
+    event.preventDefault();
+});
+
+document.addEventListener("selectstart", function(event) {
+    event.preventDefault();
+});
+
+document.addEventListener("dragstart", function(event) {
+    event.preventDefault();
+});
+
 const PASSWORD_KEY = "m4nu_personal_password";
 
 const loginScreen = document.getElementById("login-screen");
