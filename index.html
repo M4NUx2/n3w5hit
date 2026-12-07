@@ -61,9 +61,23 @@
   <script>
     const activeCount = document.getElementById("active-count");
     const totalCount = document.getElementById("total-count");
-    const clientId = window.crypto && typeof window.crypto.randomUUID === "function"
-      ? window.crypto.randomUUID()
-      : String(Date.now()) + Math.random();
+    const resetVersion = "2026-12-07-1";
+
+    if (localStorage.getItem("presito.resetVersion") !== resetVersion) {
+      localStorage.removeItem("presito.deviceRegistered");
+      localStorage.removeItem("presito.totalEntries");
+      localStorage.setItem("presito.resetVersion", resetVersion);
+    }
+
+    let deviceId = localStorage.getItem("presito.deviceId");
+
+    if (!deviceId) {
+      deviceId = window.crypto && typeof window.crypto.randomUUID === "function"
+        ? window.crypto.randomUUID()
+        : String(Date.now()) + Math.random();
+      localStorage.setItem("presito.deviceId", deviceId);
+    }
+
     const activeClients = new Map();
     let channel;
 
@@ -72,8 +86,8 @@
     }
 
     function updateTotal() {
-      if (!sessionStorage.getItem("presito.counted")) {
-        sessionStorage.setItem("presito.counted", "1");
+      if (!localStorage.getItem("presito.deviceRegistered")) {
+        localStorage.setItem("presito.deviceRegistered", "1");
         localStorage.setItem("presito.totalEntries", String(readTotal() + 1));
       }
       totalCount.textContent = String(readTotal());
@@ -86,7 +100,7 @@
           activeClients.delete(id);
         }
       }
-      activeClients.set(clientId, now);
+      activeClients.set(deviceId, now);
       activeCount.textContent = String(activeClients.size);
     }
 
@@ -94,7 +108,7 @@
       channel = new BroadcastChannel("presito-active-visitors");
 
       channel.onmessage = ({ data }) => {
-        if (!data || data.id === clientId) return;
+        if (!data || data.id === deviceId) return;
         if (data.type === "leave") {
           activeClients.delete(data.id);
         } else {
@@ -103,7 +117,7 @@
         updateActiveCount();
       };
 
-      channel.postMessage({ type: "join", id: clientId });
+      channel.postMessage({ type: "join", id: deviceId });
     }
 
     updateTotal();
@@ -111,7 +125,7 @@
 
     setInterval(() => {
       updateActiveCount();
-      if (channel) channel.postMessage({ type: "ping", id: clientId });
+      if (channel) channel.postMessage({ type: "ping", id: deviceId });
     }, 5000);
 
     window.addEventListener("storage", (event) => {
@@ -119,7 +133,7 @@
     });
 
     window.addEventListener("beforeunload", () => {
-      if (channel) channel.postMessage({ type: "leave", id: clientId });
+      if (channel) channel.postMessage({ type: "leave", id: deviceId });
     });
   </script>
 </body>
