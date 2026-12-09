@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -46,6 +45,12 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
+    z-index: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
 }
 
 .soon-text {
@@ -80,67 +85,65 @@ body {
     0%, 49% {
         opacity: 1;
     }
-
     50%, 100% {
         opacity: 0;
     }
 }
 
-@media (max-width: 600px) {
-    .soon-text {
-        letter-spacing: 6px;
+/* METEORITI ROSSI */
+
+#meteor-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.meteor {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 0, 0, 0.6),
+        #ff0000,
+        #ffffff
+    );
+
+    border-radius: 50%;
+    box-shadow:
+        0 0 5px #ff0000,
+        0 0 12px #ff0000,
+        0 0 25px rgba(255, 0, 0, 0.8);
+
+    transform: rotate(135deg);
+    animation: meteor-fall linear forwards;
+}
+
+@keyframes meteor-fall {
+    0% {
+        transform: translate(0, 0) rotate(135deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-75vw, 100vh) rotate(135deg);
+        opacity: 0;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .soon-text {
-        animation: none;
-    }
-}
-</style>
-</head>
+/* PULSANTE DISCORD */
 
-<body>
-
-<div id="black-page">
-    <div class="content">
-        <h1 class="soon-text">COMING SOON</h1>
-        <div class="subtitle-blink">10.12</div>
-    </div>
-</div>
-
-    
-<!-- PULSANTE DISCORD -->
-<a href="https://discord.gg/wgqq7hHnae"
-   class="discord-button"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Entra nel nostro server Discord">
-
-  <svg xmlns="http://www.w3.org/2000/svg"
-       width="25" height="25"
-       viewBox="0 0 24 24"
-       fill="white">
-    <path d="M19.73 5.09A19.2 19.2 0 0 0 15.06 3.6
-    a13.7 13.7 0 0 0-.6 1.22 18 18 0 0 0-5
-    0 13.7 13.7 0 0 0-.6-1.22 19.2 19.2 0 0
-    0-4.67 1.5C1.23 9.54.43 13.9.83 18.2a19.3
-    19.3 0 0 0 5.72 2.9c.46-.63.87-1.3 1.22-2
-    .67.25 1.38.43 2.1.55a13.8 13.8 0 0 0 4.26
-    0c.72-.12 1.43-.3 2.1-.55.35.7.76 1.37
-    1.22 2a19.3 19.3 0 0 0 5.72-2.9c.47-4.99
-    -.8-9.31-3.44-13.11ZM8.1 15.4c-1.02 0
-    -1.85-.93-1.85-2.07s.81-2.07 1.85-2.07
-    1.86.94 1.85 2.07c0 1.14-.82 2.07-1.85
-    2.07Zm7.8 0c-1.02 0-1.85-.93-1.85-2.07
-    s.81-2.07 1.85-2.07 1.86.94 1.85 2.07
-    c0 1.14-.82 2.07-1.85 2.07Z"/>
-  </svg>
-
-  <span>Entra nel Discord</span>
-</a>
-
-<style>
 .discord-button {
     position: fixed;
     bottom: 25px;
@@ -173,6 +176,10 @@ body {
 }
 
 @media (max-width: 600px) {
+    .soon-text {
+        letter-spacing: 6px;
+    }
+
     .discord-button {
         bottom: 15px;
         right: 15px;
@@ -183,6 +190,114 @@ body {
         display: none;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .soon-text,
+    .subtitle-blink {
+        animation: none;
+    }
+}
 </style>
+</head>
+
+<body>
+
+<!-- SCHERMATA PRINCIPALE -->
+
+<div id="black-page">
+    <div class="content">
+        <h1 class="soon-text">COMING SOON</h1>
+        <div class="subtitle-blink">10.12</div>
+    </div>
+</div>
+
+<!-- SFONDO METEORITI -->
+
+<div id="meteor-layer"></div>
+
+<!-- PULSANTE DISCORD -->
+
+<a href="https://discord.gg/wgqq7hHnae"
+   class="discord-button"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Entra nel nostro server Discord">
+
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="25" height="25"
+       viewBox="0 0 24 24"
+       fill="white">
+
+    <path d="M19.73 5.09A19.2 19.2 0 0 0 15.06 3.6
+    a13.7 13.7 0 0 0-.6 1.22 18 18 0 0 0-5
+    0 13.7 13.7 0 0 0-.6-1.22 19.2 19.2 0 0
+    0-4.67 1.5C1.23 9.54.43 13.9.83 18.2a19.3
+    19.3 0 0 0 5.72 2.9c.46-.63.87-1.3 1.22-2
+    .67.25 1.38.43 2.1.55a13.8 13.8 0 0 0 4.26
+    0c.72-.12 1.43-.3 2.1-.55.35.7.76 1.37
+    1.22 2a19.3 19.3 0 0 0 5.72-2.9c.47-4.99
+    -.8-9.31-3.44-13.11ZM8.1 15.4c-1.02 0
+    -1.85-.93-1.85-2.07s.81-2.07 1.85-2.07
+    1.86.94 1.85 2.07c0 1.14-.82 2.07-1.85
+    2.07Zm7.8 0c-1.02 0-1.85-.93-1.85-2.07
+    s.81-2.07 1.85-2.07 1.86.94 1.85 2.07
+    c0 1.14-.82 2.07-1.85 2.07Z"/>
+  </svg>
+
+  <span>Entra nel Discord</span>
+</a>
+
+<!-- JAVASCRIPT METEORITI -->
+
+<script>
+const meteorLayer = document.getElementById('meteor-layer');
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+function createMeteor() {
+
+    if (reducedMotion) return;
+
+    const meteor = document.createElement('div');
+    meteor.classList.add('meteor');
+
+    // Posizione casuale
+    meteor.style.left = (Math.random() * 100 + 10) + 'vw';
+    meteor.style.top = (Math.random() * 35 - 15) + 'vh';
+
+    // Dimensione casuale
+    const size = Math.random() * 100 + 60;
+    meteor.style.width = size + 'px';
+
+    // Velocità casuale
+    const duration = Math.random() * 1.2 + 0.8;
+    meteor.style.animationDuration = duration + 's';
+
+    meteorLayer.appendChild(meteor);
+
+    // Rimuove il meteorite dopo l'animazione
+    setTimeout(() => {
+        meteor.remove();
+    }, duration * 1000 + 100);
+}
+
+function scheduleMeteor() {
+
+    createMeteor();
+
+    // Intervallo casuale tra un meteorite e l'altro
+    const nextMeteor = Math.random() * 2500 + 1000;
+
+    setTimeout(scheduleMeteor, nextMeteor);
+}
+
+// Avvia la pioggia di meteoriti
+if (!reducedMotion) {
+    scheduleMeteor();
+}
+</script>
+
 </body>
 </html>
