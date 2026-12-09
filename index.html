@@ -164,7 +164,7 @@ if(spinning||hasWon)return;
 spinning=true;
 wheel.style.pointerEvents='none';
 
-const win=Math.random()<1/2;
+const win=Math.random()<1/50;
 rotation+=1440+Math.random()*360;
 wheel.style.transform=`rotate(${rotation}deg)`;
 
