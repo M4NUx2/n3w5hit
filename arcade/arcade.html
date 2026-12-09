@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M4 - SPACE INVADERS</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+
+<div id="arcade-screen">
+
+<div id="game-menu" role="dialog" aria-modal="true" aria-labelledby="game-menu-title">
+<h2 id="game-menu-title">ARCADE</h2>
+<div class="game-menu-grid">
+<button type="button" class="game-menu-card" id="select-space-invaders">
+<strong>SPACE INVADERS</strong>
+<span>GIOCA ORA</span>
+</button>
+<button type="button" class="game-menu-card" id="select-twiy">
+<strong>THE WORLD IS YOURS</strong>
+<span>GIOCA ORA</span>
+</button>
+<button type="button" class="game-menu-card coming-soon" disabled>
+<strong>COMING SOON</strong>
+<span>01.01.27</span>
+</button>
+</div>
+</div>
+
+<button id="music-toggle" type="button">♫ MUSICA: ON</button>
+<button id="pause-toggle" type="button">⏸ PAUSA</button>
+
+<aside id="level-drawer" aria-hidden="true">
+<div class="level-drawer-header">
+<strong>SELEZIONE ROUND</strong>
+<button id="close-level-drawer" type="button" aria-label="Chiudi selezione livelli">×</button>
+</div>
+<div class="level-grid" aria-label="Livelli disponibili">
+<button type="button" class="level-button" data-level="1">1</button>
+<button type="button" class="level-button" data-level="2">2</button>
+<button type="button" class="level-button" data-level="3">3</button>
+<button type="button" class="level-button" data-level="4">4</button>
+<button type="button" class="level-button boss-level" data-level="5">BOSS</button>
+</div>
+</aside>
+
+<h2>SPACE INVADERS</h2>
+
+<div id="game-score">
+SCORE: <span id="score">0</span>
+| VITE: <span id="lives">5</span>
+| RECORD: <span id="record">0</span>
+| ELIMINAZIONI: <span id="kills">0</span>
+| ROUND: <span id="level">1</span>/5 · CICLO <span id="cycle">1</span>
+</div>
+
+<div id="boss-hud">
+<span id="boss-health-label">BOSS — 10000 / 10000 HP</span>
+<div id="boss-health-track"><div id="boss-health-fill"></div></div>
+</div>
+
+<canvas id="game-canvas" width="800" height="500"></canvas>
+
+<div class="game-controls">
+<button id="left-control">◀</button>
+<button id="right-control">▶</button>
+</div>
+
+<p id="game-help">
+A / D O FRECCE PER MUOVERTI · FUOCO AUTOMATICO · RACCOGLI LE SUPER
+</p>
+
+<div id="game-over">
+<h2>GAME OVER</h2>
+<p id="final-score"></p>
+<button class="game-action" id="restart-game">RIPROVA</button>
+<button class="game-action" id="home-game">TORNA ALLA HOME</button>
+</div>
+
+<div id="victory-screen">
+<div class="victory-card">
+<h2>VITTORIA!</h2>
+<p>Hai sconfitto il boss finale.</p>
+
+<div class="victory-stats">
+<p>PUNTEGGIO<strong id="victory-score">0</strong></p>
+<p>ELIMINAZIONI<strong id="victory-kills">0</strong></p>
+<p>CICLI COMPLETATI<strong id="victory-cycle">1</strong></p>
+<p>RECORD<strong id="victory-record">0</strong></p>
+</div>
+
+<div class="victory-actions">
+<button class="game-action" id="continue-game">CONTINUA A GIOCARE</button>
+<button class="game-action" id="return-home">TORNA ALLA HOME</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script src="arcade.js"></script>
+</body>
+</html>
