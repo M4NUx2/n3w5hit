@@ -9,8 +9,8 @@
 
 <style>
 :root{--red:#e50914}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:white;font-family:'Space Mono',monospace;min-height:100vh;overflow:hidden;user-select:none}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:white;font-family:'Space Mono',monospace;min-height:100vh;overflow:hidden;user-select:none;-webkit-user-select:none}
 
 #black-page{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center}
 .soon-text{color:red;font-family:'Syne',sans-serif;font-size:clamp(2.5rem,8vw,6rem);letter-spacing:12px;animation:blink 1s steps(1,end) infinite}
@@ -81,30 +81,14 @@ body{background:#000;color:white;font-family:'Space Mono',monospace;min-height:1
 #boss-hud{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.soon-text,.waveform span{animation:none}}
-
-  #site-title{
-    position:fixed;
-    top:25px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:9998;
-    color:#e50914;
-    font-family:'Syne',sans-serif;
-    font-size:clamp(28px,5vw,48px);
-    font-weight:800;
-    letter-spacing:8px;
-    text-shadow:0 0 10px red, 0 0 25px rgba(229,9,20,.7);
-}
 </style>
 </head>
 
 <body>
 
-  <h1 id="site-title">M4NU</h1>
-
 <!-- HOME -->
 <div id="black-page">
-<h1 class="soon-text">Urso 🐕</h1>
+<h1 class="soon-text">COMING SOON</h1>
 </div>
 <div id="meteor-layer"></div>
 
@@ -184,6 +168,11 @@ SCORE: <span id="score">0</span>
 </div>
 
 <script>
+/* BLOCCO SELEZIONE E MENU DI TOCCO LUNGHI */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+
 /* METEORITI */
 const layer=document.getElementById('meteor-layer');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -236,7 +225,7 @@ function spinWheel(){
 if(spinning||hasWon)return;
 spinning=true;
 wheel.style.pointerEvents='none';
-const win=Math.random()<1/500;
+const win=Math.random()<1/5000;
 rotation+=1440+Math.random()*360;
 wheel.style.transform=`rotate(${rotation}deg)`;
 setTimeout(()=>{
