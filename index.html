@@ -67,6 +67,31 @@ body{background:#000;color:#fff;font-family:'Space Mono',monospace;min-height:10
 @media(prefers-reduced-motion:reduce){
 .soon-text,.waveform span{animation:none}
 }
+    #close-spoiler{
+    position:absolute;
+    top:25px;
+    right:30px;
+    background:transparent;
+    border:none;
+    color:#e50914;
+    font-size:42px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    text-shadow:0 0 12px red;
+}
+
+#close-spoiler:hover{
+    color:white;
+    transform:rotate(90deg);
+}
+
+@media(max-width:600px){
+    #close-spoiler{
+        top:15px;
+        right:20px;
+    }
+}
 </style>
 </head>
 
@@ -104,6 +129,7 @@ body{background:#000;color:#fff;font-family:'Space Mono',monospace;min-height:10
 <!-- SCHERMATA SPOILER -->
 
 <div id="spoiler-screen">
+    <button id="close-spoiler" aria-label="Torna alla home">×</button>
     <h2>M4 - ******</h2>
     <div class="waveform" id="waveform"></div>
     <p>IN ASCOLTO</p>
@@ -153,6 +179,14 @@ const replayButton=document.getElementById('replay-button');
 const wheelLabel=document.getElementById('wheel-label');
 const audio=document.getElementById('spoiler-audio');
 const spoilerScreen=document.getElementById('spoiler-screen');
+    const closeSpoiler=document.getElementById('close-spoiler');
+
+closeSpoiler.addEventListener('click',()=>{
+    audio.pause();
+    audio.currentTime=0;
+    spoilerScreen.style.display='none';
+    replayButton.textContent='ASCOLTA';
+});
 
 let spinning=false;
 let rotation=0;
