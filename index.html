@@ -76,6 +76,7 @@ body {
     0%, 49% {
         opacity: 1;
     }
+
     50%, 100% {
         opacity: 0;
     }
@@ -85,6 +86,7 @@ body {
     0%, 49% {
         opacity: 1;
     }
+
     50%, 100% {
         opacity: 0;
     }
@@ -104,6 +106,7 @@ body {
     position: absolute;
     width: 120px;
     height: 2px;
+
     background: linear-gradient(
         90deg,
         transparent,
@@ -113,6 +116,7 @@ body {
     );
 
     border-radius: 50%;
+
     box-shadow:
         0 0 5px #ff0000,
         0 0 12px #ff0000,
@@ -142,7 +146,7 @@ body {
     }
 }
 
-/* PULSANTE DISCORD */
+/* PULSANTE DISCORD ROSSO */
 
 .discord-button {
     position: fixed;
@@ -155,7 +159,8 @@ body {
     gap: 10px;
 
     padding: 14px 20px;
-    background: #5865F2;
+
+    background: #e50914;
     color: white;
 
     font-family: Arial, sans-serif;
@@ -164,16 +169,20 @@ body {
     text-decoration: none;
 
     border-radius: 50px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
 
     transition: all 0.3s ease;
 }
 
 .discord-button:hover {
-    background: #4752C4;
+    background: #990000;
     transform: translateY(-5px);
-    box-shadow: 0 7px 20px rgba(88,101,242,0.5);
+
+    box-shadow: 0 7px 20px rgba(229, 9, 20, 0.7);
 }
+
+/* VERSIONE MOBILE */
 
 @media (max-width: 600px) {
     .soon-text {
@@ -190,6 +199,8 @@ body {
         display: none;
     }
 }
+
+/* ACCESSIBILITÀ */
 
 @media (prefers-reduced-motion: reduce) {
     .soon-text,
@@ -223,28 +234,29 @@ body {
    rel="noopener noreferrer"
    aria-label="Entra nel nostro server Discord">
 
-  <svg xmlns="http://www.w3.org/2000/svg"
-       width="25" height="25"
-       viewBox="0 0 24 24"
-       fill="white">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="25"
+         height="25"
+         viewBox="0 0 24 24"
+         fill="white">
 
-    <path d="M19.73 5.09A19.2 19.2 0 0 0 15.06 3.6
-    a13.7 13.7 0 0 0-.6 1.22 18 18 0 0 0-5
-    0 13.7 13.7 0 0 0-.6-1.22 19.2 19.2 0 0
-    0-4.67 1.5C1.23 9.54.43 13.9.83 18.2a19.3
-    19.3 0 0 0 5.72 2.9c.46-.63.87-1.3 1.22-2
-    .67.25 1.38.43 2.1.55a13.8 13.8 0 0 0 4.26
-    0c.72-.12 1.43-.3 2.1-.55.35.7.76 1.37
-    1.22 2a19.3 19.3 0 0 0 5.72-2.9c.47-4.99
-    -.8-9.31-3.44-13.11ZM8.1 15.4c-1.02 0
-    -1.85-.93-1.85-2.07s.81-2.07 1.85-2.07
-    1.86.94 1.85 2.07c0 1.14-.82 2.07-1.85
-    2.07Zm7.8 0c-1.02 0-1.85-.93-1.85-2.07
-    s.81-2.07 1.85-2.07 1.86.94 1.85 2.07
-    c0 1.14-.82 2.07-1.85 2.07Z"/>
-  </svg>
+        <path d="M19.73 5.09A19.2 19.2 0 0 0 15.06 3.6
+        a13.7 13.7 0 0 0-.6 1.22 18 18 0 0 0-5
+        0 13.7 13.7 0 0 0-.6-1.22 19.2 19.2 0 0
+        0-4.67 1.5C1.23 9.54.43 13.9.83 18.2a19.3
+        19.3 0 0 0 5.72 2.9c.46-.63.87-1.3 1.22-2
+        .67.25 1.38.43 2.1.55a13.8 13.8 0 0 0 4.26
+        0c.72-.12 1.43-.3 2.1-.55.35.7.76 1.37
+        1.22 2a19.3 19.3 0 0 0 5.72-2.9c.47-4.99
+        -.8-9.31-3.44-13.11ZM8.1 15.4c-1.02 0
+        -1.85-.93-1.85-2.07s.81-2.07 1.85-2.07
+        1.86.94 1.85 2.07c0 1.14-.82 2.07-1.85
+        2.07Zm7.8 0c-1.02 0-1.85-.93-1.85-2.07
+        s.81-2.07 1.85-2.07 1.86.94 1.85 2.07
+        c0 1.14-.82 2.07-1.85 2.07Z"/>
+    </svg>
 
-  <span>Entra nel Discord</span>
+    <span>Entra nel Discord</span>
 </a>
 
 <!-- JAVASCRIPT METEORITI -->
@@ -263,21 +275,21 @@ function createMeteor() {
     const meteor = document.createElement('div');
     meteor.classList.add('meteor');
 
-    // Posizione casuale
+    // POSIZIONE CASUALE
     meteor.style.left = (Math.random() * 100 + 10) + 'vw';
     meteor.style.top = (Math.random() * 35 - 15) + 'vh';
 
-    // Dimensione casuale
+    // DIMENSIONE CASUALE
     const size = Math.random() * 100 + 60;
     meteor.style.width = size + 'px';
 
-    // Velocità casuale
+    // VELOCITÀ CASUALE
     const duration = Math.random() * 1.2 + 0.8;
     meteor.style.animationDuration = duration + 's';
 
     meteorLayer.appendChild(meteor);
 
-    // Rimuove il meteorite dopo l'animazione
+    // RIMOZIONE AUTOMATICA
     setTimeout(() => {
         meteor.remove();
     }, duration * 1000 + 100);
@@ -287,13 +299,13 @@ function scheduleMeteor() {
 
     createMeteor();
 
-    // Intervallo casuale tra un meteorite e l'altro
+    // INTERVALLO CASUALE TRA I METEORITI
     const nextMeteor = Math.random() * 2500 + 1000;
 
     setTimeout(scheduleMeteor, nextMeteor);
 }
 
-// Avvia la pioggia di meteoriti
+// AVVIO
 if (!reducedMotion) {
     scheduleMeteor();
 }
