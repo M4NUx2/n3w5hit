@@ -236,7 +236,7 @@ function spinWheel(){
 if(spinning||hasWon)return;
 spinning=true;
 wheel.style.pointerEvents='none';
-const win=Math.random()<1/50;
+const win=Math.random()<1/500;
 rotation+=1440+Math.random()*360;
 wheel.style.transform=`rotate(${rotation}deg)`;
 setTimeout(()=>{
