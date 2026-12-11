@@ -4,217 +4,1250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M4</title>
+<meta name="theme-color" content="#000000">
 
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<title>L∞P — M4NU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--red:#e50914}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-img,svg,canvas{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
-body{background:#000;color:white;font-family:'Space Mono',monospace;min-height:100vh;overflow:hidden}
-
-#black-page{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center}
-.soon-text{color:red;font-family:'Syne',sans-serif;font-size:clamp(2.5rem,8vw,6rem);letter-spacing:12px;animation:blink 1s steps(1,end) infinite}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-
-#meteor-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.meteor{position:absolute;height:2px;background:linear-gradient(90deg,transparent,red,#fff);box-shadow:0 0 12px red;animation:meteor-fall linear forwards}
-@keyframes meteor-fall{0%{transform:translate(0,0) rotate(135deg);opacity:0}10%,80%{opacity:1}100%{transform:translate(-75vw,100vh) rotate(135deg);opacity:0}}
-
-.discord-button{position:fixed;bottom:25px;right:25px;z-index:9999;display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--red);color:white;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;border-radius:50px;box-shadow:0 4px 15px #e5091466;transition:.3s}
-.discord-button:hover{background:#900;transform:translateY(-5px)}
-
-.wheel-container{position:fixed;bottom:20px;left:25px;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:7px}
-#wheel{width:85px;height:85px;border-radius:50%;border:4px solid white;background:conic-gradient(red 0 45deg,#160000 45deg 90deg,red 90deg 135deg,#160000 135deg 180deg,red 180deg 225deg,#160000 225deg 270deg,red 270deg 315deg,#160000 315deg);box-shadow:0 0 20px red;cursor:pointer;transition:transform 1s cubic-bezier(.15,.65,.15,1);position:relative}
-#wheel::before{content:"";position:absolute;width:18px;height:18px;background:white;border:3px solid red;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
-#wheel::after{content:"▼";position:absolute;top:-15px;left:50%;transform:translateX(-50%)}
-.wheel-container span{font-size:12px;font-weight:bold;text-shadow:0 0 8px red}
-#replay-button{display:none;background:red;color:white;border:0;border-radius:50px;padding:14px;cursor:pointer;font-weight:bold}
-
-#spoiler-screen{position:fixed;inset:0;background:#000;z-index:20000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:35px}
-#spoiler-screen h2{color:red;font-family:'Syne',sans-serif}
-#close-spoiler{position:absolute;top:20px;right:25px;background:none;border:0;color:red;font-size:42px;cursor:pointer}
-.waveform{height:110px;display:flex;align-items:center;justify-content:center;gap:5px;width:85vw}
-.waveform span{width:5px;height:12px;border-radius:10px;background:red;box-shadow:0 0 10px red;animation:wave .55s infinite alternate}
-@keyframes wave{to{transform:scaleY(var(--height))}}
-#spoiler-screen p{font-size:11px;color:#700}
-
-#arcade-button{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:9999;background:red;color:white;border:0;border-radius:30px;padding:13px 25px;font-weight:bold;cursor:pointer}
-
-#arcade-container{display:none;position:fixed;inset:0;z-index:15000;background:#000}
-#arcade-container iframe{width:100%;height:100%;border:0;display:block}
-#close-arcade{position:absolute;top:12px;right:20px;z-index:20;background:#160b16;color:#ff405c;border:1px solid #ff405c;border-radius:50%;width:42px;height:42px;font-size:28px;cursor:pointer}
-
-@media(max-width:600px){
-.soon-text{letter-spacing:6px}
-.discord-button{bottom:15px;right:15px;padding:13px}
-.discord-button span{display:none}
-.wheel-container{bottom:12px;left:15px}
-#wheel{width:70px;height:70px}
-#arcade-button{bottom:100px;font-size:11px}
+:root {
+    --white: #ffffff;
+    --black: #000000;
 }
-@media(prefers-reduced-motion:reduce){.soon-text,.waveform span{animation:none}}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+img {
+    -webkit-user-drag: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--black);
+}
+
+body {
+    color: white;
+    font-family: 'Space Mono', monospace;
+}
+
+/* ===================================
+   BACKGROUND
+=================================== */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+body.galaxy-background #universe {
+    opacity: 1;
+}
+
+/* ===================================
+   MAIN SCREEN
+=================================== */
+
+#screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    z-index: 1;
+}
+
+body.galaxy-background #screen {
+    background: transparent;
+}
+
+/* ===================================
+   CENTRAL STAR
+=================================== */
+
+#star-container {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+
+    transform: translate(-50%, -50%);
+    transition: opacity 1s ease;
+
+    will-change: transform, opacity;
+}
+
+#star {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 5px 2px white,
+        0 0 15px 5px rgba(255,255,255,.9),
+        0 0 40px 12px rgba(255,255,255,.5),
+        0 0 90px 25px rgba(255,255,255,.2);
+
+    z-index: 3;
+}
+
+/* ===================================
+   LIGHT RAYS
+=================================== */
+
+.rays {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+
+    background: transparent;
+
+    box-shadow:
+        0 -190px 1px 0 rgba(255,255,255,.05),
+        0 190px 1px 0 rgba(255,255,255,.05),
+        -190px 0 1px 0 rgba(255,255,255,.05),
+        190px 0 1px 0 rgba(255,255,255,.05);
+}
+
+#star-container::before {
+    content: "";
+    position: absolute;
+
+    width: 900px;
+    height: 900px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255,255,255,.018) .4deg,
+        transparent 1deg,
+        transparent 8deg,
+        rgba(255,255,255,.06) 8.15deg,
+        transparent 8.4deg
+    );
+
+    mask-image: radial-gradient(
+        circle,
+        black 0%,
+        rgba(0,0,0,.7) 15%,
+        transparent 65%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        circle,
+        black 0%,
+        rgba(0,0,0,.7) 15%,
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+#star-container::after {
+    content: "";
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,.25) 0%,
+        rgba(255,255,255,.06) 12%,
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+/* ===================================
+   COUNTDOWN
+=================================== */
+
+#countdown {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    z-index: 5;
+
+    font-size: 13px;
+    letter-spacing: 3px;
+
+    color: rgba(255,255,255,.75);
+
+    white-space: nowrap;
+
+    transition: opacity .8s ease;
+}
+
+.time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.number {
+    font-size: 22px;
+    color: white;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    font-size: 10px;
+    color: rgba(225,235,255,.88);
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(155,195,255,.35);
+}
+
+.separator {
+    color: #444;
+    align-self: flex-start;
+    padding-top: 2px;
+}
+
+/* ===================================
+   VIDEO SCREEN
+=================================== */
+
+#video-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #000;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 1.5s ease,
+        visibility 0s linear 1.5s;
+    will-change: opacity;
+}
+
+#bigbang-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ===================================
+   RELEASE SCREEN
+=================================== */
+
+#release {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 10;
+
+    transition: opacity 1.5s ease;
+}
+
+#cover {
+    width: min(65vw, 390px);
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,.95);
+    outline: 1px solid rgba(255,255,255,.45);
+    outline-offset: 6px;
+
+    opacity: 0;
+    transform: scale(.88);
+
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.25),
+        0 0 80px rgba(255,255,255,.18);
+
+    transition:
+        opacity 2s ease,
+        transform 2s cubic-bezier(.16,1,.3,1);
+}
+
+#album-title {
+    position: relative;
+    font-family: 'Orbitron', 'Syne', sans-serif;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 12px;
+    padding-left: 12px;
+    text-transform: uppercase;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dbeaff 38%,
+        #ffffff 52%,
+        #7da6d8 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.9),
+        0 3px 0 rgba(125,166,216,.7),
+        0 7px 18px rgba(125,166,216,.55),
+        0 0 28px rgba(201,226,255,.35);
+
+    transform: perspective(300px) rotateX(8deg);
+    filter: drop-shadow(0 0 8px rgba(190,220,255,.25));
+}
+
+#artist {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #777;
+    margin-top: -22px;
+}
+
+#listen {
+    display: inline-block;
+
+    margin-top: 8px;
+    padding: 15px 35px;
+
+    border: 1px solid rgba(255,255,255,.5);
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+}
+
+#listen:hover {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+/* ===================================
+   FLASH
+=================================== */
+
+#flash {
+    position: absolute;
+    inset: 0;
+
+    background: white;
+
+    z-index: 20;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ===================================
+   RELEASE ANIMATIONS
+=================================== */
+
+#screen.released #star-container {
+    animation: star-explode 1.7s ease-in forwards;
+}
+
+#screen.released #flash {
+    animation: flash 1.8s ease-out forwards;
+}
+
+#screen.released #countdown {
+    opacity: 0;
+}
+
+#screen.show-video #video-screen {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+body.galaxy-background #screen #video-screen {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s, 1.5s;
+}
+
+#screen.show-cover #release {
+    visibility: visible;
+    opacity: 1;
+}
+
+#screen.show-cover #cover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#replay-video {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 12;
+
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,.55);
+    background: rgba(0,0,0,.45);
+    color: white;
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity .4s ease,
+        transform .4s ease,
+        visibility 0s linear .4s,
+        background .3s ease,
+        color .3s ease;
+}
+
+body.galaxy-background #replay-video {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0s;
+}
+
+#replay-video:hover {
+    background: white;
+    color: black;
+}
+
+@keyframes star-explode {
+
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    30% {
+        transform: translate(-50%, -50%) scale(5);
+        opacity: 1;
+        filter: brightness(3);
+    }
+
+    65% {
+        transform: translate(-50%, -50%) scale(35);
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(100);
+        opacity: 0;
+    }
+}
+
+@keyframes flash {
+
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: .95;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width: 600px) {
+
+    #countdown {
+        gap: 10px;
+        bottom: 12%;
+    }
+
+    .number {
+        font-size: 17px;
+    }
+
+    .unit {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    #cover {
+        width: 78vw;
+    }
+
+    #star-container::before {
+        width: 600px;
+        height: 600px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div id="black-page">
-<h1 class="soon-text">COMING SOON</h1>
-</div>
+<!-- BACKGROUND STARS -->
+<canvas id="universe"></canvas>
 
-<div id="meteor-layer"></div>
+<main id="screen">
 
-<a href="https://discord.gg/wgqq7hHnae" class="discord-button" target="_blank" rel="noopener noreferrer">
-<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="white">
-<path d="M19.73 5.09A19.2 19.2 0 0 0 15.06 3.6a13.7 13.7 0 0 0-.6 1.22 18 18 0 0 0-5 0 13.7 13.7 0 0 0-.6-1.22 19.2 19.2 0 0 0-4.67 1.5C1.23 9.54.43 13.9.83 18.2a19.3 19.3 0 0 0 5.72 2.9c.46-.63.87-1.3 1.22-2 .67.25 1.38.43 2.1.55a13.8 13.8 0 0 0 4.26 0c.72-.12 1.43-.3 2.1-.55.35.7.76 1.37 1.22 2a19.3 19.3 0 0 0 5.72-2.9c.47-4.99-.8-9.31-3.44-13.11ZM8.1 15.4c-1.02 0-1.85-.93-1.85-2.07s.81-2.07 1.85-2.07 1.86.94 1.85 2.07c0 1.14-.82 2.07-1.85 2.07Zm7.8 0c-1.02 0-1.85-.93-1.85-2.07s.81-2.07 1.85-2.07 1.86.94 1.85 2.07c0 1.14-.82 2.07-1.85 2.07Z"/>
-</svg>
-<span>Per collab: Entra nel Discord</span>
-</a>
+    <!-- CENTRAL LIGHT -->
+    <div id="star-container">
 
-<div class="wheel-container">
-<div id="wheel" role="button" tabindex="0" aria-label="Gira la ruota"></div>
-<span id="wheel-label">TENTA LA FORTUNA</span>
-<button id="replay-button">HAI VINTO! ASCOLTA LO SPOILER</button>
-</div>
+        <div class="rays"></div>
 
-<button id="arcade-button">▶ ARCADE</button>
+        <div id="star"></div>
 
-<audio id="spoiler-audio" src="suoni/spoiler.mp3" preload="auto"></audio>
+    </div>
 
-<div id="spoiler-screen">
-<button id="close-spoiler">×</button>
-<h2>M4 - ******</h2>
-<div class="waveform" id="waveform"></div>
-<p>IN ASCOLTO</p>
-</div>
+    <!-- COUNTDOWN -->
+    <div id="countdown">
 
-<div id="arcade-container">
-<button id="close-arcade">×</button>
-<iframe id="arcade-frame" src="about:blank" title="M4 Arcade"></iframe>
-</div>
+        <div class="time">
+            <span class="number" id="days">14</span>
+            <span class="unit">GIORNI</span>
+        </div>
+
+        <span class="separator">:</span>
+
+        <div class="time">
+            <span class="number" id="hours">00</span>
+            <span class="unit">ORE</span>
+        </div>
+
+        <span class="separator">:</span>
+
+        <div class="time">
+            <span class="number" id="minutes">00</span>
+            <span class="unit">MINUTI</span>
+        </div>
+
+        <span class="separator">:</span>
+
+        <div class="time">
+            <span class="number" id="seconds">00</span>
+            <span class="unit">SECONDI</span>
+        </div>
+
+    </div>
+
+    <!-- FLASH -->
+    <div id="flash"></div>
+
+    <!-- BIG BANG VIDEO -->
+    <div id="video-screen">
+
+        <video
+            id="bigbang-video"
+            src="bigbang-web.mp4"
+            muted
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+        ></video>
+
+    </div>
+
+    <!-- ALBUM RELEASE -->
+    <section id="release">
+
+        <img
+            id="cover"
+            src="cover.webp"
+            alt="L∞P — M4NU"
+            draggable="false"
+        >
+
+        <div id="album-title">L∞P</div>
+
+        <div id="artist">M4NU</div>
+
+        <a
+            id="listen"
+            href="https://untitled.stream/library/project/dTNSfhHqIUdtJEjaKj2DQ"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            ASCOLTA ORA
+        </a>
+
+    </section>
+
+    <button id="replay-video" type="button">BIG BANG</button>
+
+    <audio
+        id="countdown-music"
+        src="loop.mp3"
+        preload="auto"
+        loop
+    ></audio>
+
+</main>
 
 <script>
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('selectstart',e=>e.preventDefault());
-document.addEventListener('dragstart',e=>e.preventDefault());
 
-/* METEORITI */
-const layer=document.getElementById('meteor-layer');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ===================================
+   CONFIGURAZIONE
+=================================== */
 
-function createMeteor(){
-if(reduced)return;
-const m=document.createElement('div');
-m.className='meteor';
-m.style.left=(Math.random()*100+10)+'vw';
-m.style.top=(Math.random()*35-15)+'vh';
-m.style.width=(Math.random()*100+60)+'px';
-const duration=Math.random()*1.2+.8;
-m.style.animationDuration=duration+'s';
-layer.appendChild(m);
-setTimeout(()=>m.remove(),duration*1000+100);
-}
+// INIZIO DEL COUNTDOWN
+const START_DATE = new Date(
+    "2026-12-10T00:00:00+01:00"
+);
 
-function scheduleMeteor(){
-createMeteor();
-setTimeout(scheduleMeteor,Math.random()*2500+1000);
-}
-if(!reduced)scheduleMeteor();
+// DATA DI USCITA
+const RELEASE_DATE = new Date(
+    "2026-12-11T01:14:00+01:00"
+);
 
-/* SPOILER */
-const waveform=document.getElementById('waveform');
-for(let i=0;i<45;i++){
-const bar=document.createElement('span');
-bar.style.setProperty('--height',Math.random()*3+1);
-bar.style.animationDelay=Math.random()*.5+'s';
-waveform.appendChild(bar);
-}
 
-const wheel=document.getElementById('wheel');
-const replayButton=document.getElementById('replay-button');
-const wheelLabel=document.getElementById('wheel-label');
-const audio=document.getElementById('spoiler-audio');
-const spoilerScreen=document.getElementById('spoiler-screen');
+/* ===================================
+   ELEMENTI
+=================================== */
 
-let spinning=false,rotation=0,hasWon=false;
+const screen = document.getElementById("screen");
 
-function closeSpoiler(){
-audio.pause();
-audio.currentTime=0;
-spoilerScreen.style.display='none';
-}
-document.getElementById('close-spoiler').onclick=closeSpoiler;
+const video = document.getElementById("bigbang-video");
+const countdownMusic = document.getElementById("countdown-music");
+const COUNTDOWN_MUSIC_VOLUME = 0.35;
+const COUNTDOWN_MUSIC_FADE_DURATION = 4000;
 
-function spinWheel(){
-if(spinning||hasWon)return;
-spinning=true;
-wheel.style.pointerEvents='none';
-const win=Math.random()<1/5000;
-rotation+=1440+Math.random()*360;
-wheel.style.transform=`rotate(${rotation}deg)`;
-setTimeout(()=>{
-spinning=false;
-wheel.style.pointerEvents='auto';
-if(win){
-hasWon=true;
-wheel.style.display='none';
-wheelLabel.style.display='none';
-replayButton.style.display='block';
-}
-},1000);
-}
-
-wheel.onclick=spinWheel;
-wheel.onkeydown=e=>{
-if(e.key==='Enter'||e.key===' '){
-e.preventDefault();
-spinWheel();
-}
-};
-
-function playSpoiler(){
-spoilerScreen.style.display='flex';
-audio.currentTime=0;
-audio.play().catch(()=>{
-spoilerScreen.style.display='none';
-alert('Controlla che suoni/spoiler.mp3 sia presente.');
+document.addEventListener("dragstart", event => {
+    if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+    }
 });
-}
 
-replayButton.onclick=playSpoiler;
-audio.onended=()=>spoilerScreen.style.display='none';
-audio.onerror=()=>spoilerScreen.style.display='none';
-
-/* APERTURA ARCADE */
-const arcadeContainer=document.getElementById('arcade-container');
-const arcadeFrame=document.getElementById('arcade-frame');
-
-document.getElementById('arcade-button').onclick=()=>{
-arcadeContainer.style.display='block';
-if(arcadeFrame.getAttribute('src')==='about:blank'){
-arcadeFrame.src='arcade/arcade.html';
-arcadeFrame.onload=()=>{
-arcadeFrame.contentWindow.postMessage('M4_START_GAME','*');
-arcadeFrame.focus();
-};
-}else{
-arcadeFrame.contentWindow.postMessage('M4_START_GAME','*');
-arcadeFrame.focus();
-}
-};
-
-document.getElementById('close-arcade').onclick=()=>{
-arcadeContainer.style.display='none';
-if(arcadeFrame.contentWindow)arcadeFrame.contentWindow.postMessage('M4_CLOSE_GAME','*');
-};
-
-window.addEventListener('message',e=>{
-if(e.data==='M4_CLOSE_GAME'){
-arcadeContainer.style.display='none';
-}
+document.addEventListener("contextmenu", event => {
+    if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+    }
 });
+
+const canvas = document.getElementById("universe");
+
+const ctx = canvas.getContext("2d", {
+    alpha: true
+});
+
+const starContainer = document.getElementById("star-container");
+const star = document.getElementById("star");
+
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+
+/* ===================================
+   STATO
+=================================== */
+
+let releaseStarted = false;
+let coverShown = false;
+let galaxyShown = false;
+const ALBUM_REVEAL_SECONDS_BEFORE_END = 15;
+
+let starsAnimationActive = true;
+let rafId = null;
+
+let stars = [];
+let animationFrame = 0;
+let countdownMusicPlayPending = false;
+
+
+function onCountdownMusicPlaying() {
+    countdownMusicPlayPending = false;
+    document.removeEventListener("pointerdown", retryCountdownMusic);
+    document.removeEventListener("keydown", retryCountdownMusic);
+}
+
+function retryCountdownMusic() {
+    startCountdownMusic();
+}
+
+function startCountdownMusic() {
+    if (releaseStarted || !countdownMusic.paused || countdownMusicPlayPending) return;
+
+    countdownMusic.volume = COUNTDOWN_MUSIC_VOLUME;
+    countdownMusicPlayPending = true;
+
+    const playback = countdownMusic.play();
+
+    if (playback !== undefined) {
+        playback.catch(error => {
+            countdownMusicPlayPending = false;
+            console.warn(
+                "Impossibile avviare loop.mp3 in automatico. Tocca o premi un tasto per riprovare.",
+                error
+            );
+        });
+    }
+}
+
+function fadeOutCountdownMusic() {
+    document.removeEventListener("pointerdown", retryCountdownMusic);
+    document.removeEventListener("keydown", retryCountdownMusic);
+
+    if (countdownMusic.paused) return;
+
+    const startVolume = countdownMusic.volume;
+    const fadeStart = performance.now();
+
+    function updateFade(now) {
+        const progress = Math.min(
+            (now - fadeStart) / COUNTDOWN_MUSIC_FADE_DURATION,
+            1
+        );
+
+        countdownMusic.volume = startVolume * (1 - progress);
+
+        if (progress < 1) {
+            requestAnimationFrame(updateFade);
+            return;
+        }
+
+        countdownMusic.pause();
+        countdownMusic.currentTime = 0;
+        countdownMusic.volume = COUNTDOWN_MUSIC_VOLUME;
+    }
+
+    requestAnimationFrame(updateFade);
+}
+
+countdownMusic.addEventListener("playing", onCountdownMusicPlaying, { once: true });
+document.addEventListener("pointerdown", retryCountdownMusic);
+document.addEventListener("keydown", retryCountdownMusic);
+
+
+/* ===================================
+   COUNTDOWN
+=================================== */
+
+function update() {
+
+    if (releaseStarted) return;
+
+    const now = new Date();
+
+    const remaining =
+        RELEASE_DATE.getTime() - now.getTime();
+
+
+    // RILASCIO
+    if (remaining <= 0) {
+
+        startRelease();
+
+        return;
+    }
+
+
+    // COUNTDOWN
+    const totalSeconds = Math.floor(remaining / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+
+    const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+    );
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+
+    daysEl.textContent =
+        String(days).padStart(2, "0");
+
+    hoursEl.textContent =
+        String(hours).padStart(2, "0");
+
+    minutesEl.textContent =
+        String(minutes).padStart(2, "0");
+
+    secondsEl.textContent =
+        String(seconds).padStart(2, "0");
+
+
+    // PROGRESSO TEMPORALE
+    const totalDuration =
+        RELEASE_DATE.getTime() - START_DATE.getTime();
+
+    const elapsed =
+        now.getTime() - START_DATE.getTime();
+
+    const progress = Math.max(
+        0,
+        Math.min(1, elapsed / totalDuration)
+    );
+
+
+    // CRESCITA GIORNALIERA
+    const dayLength = 86400000;
+
+    const durationDays = Math.max(
+        1,
+        Math.ceil(totalDuration / dayLength)
+    );
+
+    const elapsedDays = Math.max(
+        0,
+        elapsed / dayLength
+    );
+
+    const completedDays = Math.min(
+        durationDays,
+        Math.floor(elapsedDays)
+    );
+
+    const dayProgress = Math.min(
+        1,
+        elapsedDays - completedDays
+    );
+
+    const dailyGrowth = 2.8 / durationDays;
+
+    const scale =
+        1 +
+        completedDays * dailyGrowth +
+        dayProgress * dailyGrowth * .25;
+
+
+    // DIMENSIONE DELLA STELLA
+    starContainer.style.transform =
+        `translate(-50%, -50%) scale(${scale})`;
+
+
+    // LUMINOSITÀ
+    const brightness = 1 + progress * 5;
+
+    star.style.filter =
+        `brightness(${brightness})`;
+
+
+    // ALONE LUMINOSO
+    star.style.boxShadow = `
+        0 0 ${5 + progress * 30}px ${2 + progress * 12}px white,
+        0 0 ${15 + progress * 100}px ${5 + progress * 30}px rgba(255,255,255,.9),
+        0 0 ${40 + progress * 220}px ${12 + progress * 80}px rgba(255,255,255,.5),
+        0 0 ${90 + progress * 400}px ${25 + progress * 150}px rgba(255,255,255,.2)
+    `;
+
+}
+
+
+/* ===================================
+   STOP BACKGROUND ANIMATIONS
+=================================== */
+
+function stopBackgroundAnimations() {
+
+    // FERMA IL CANVAS
+    starsAnimationActive = false;
+
+    if (rafId !== null) {
+
+        cancelAnimationFrame(rafId);
+
+        rafId = null;
+
+    }
+
+}
+
+
+/* ===================================
+   START RELEASE
+=================================== */
+
+function startRelease() {
+
+    if (releaseStarted) return;
+
+    releaseStarted = true;
+
+    fadeOutCountdownMusic();
+
+    // FERMA TUTTE LE ANIMAZIONI NON NECESSARIE
+    stopBackgroundAnimations();
+
+
+    // NASCONDE IL COUNTDOWN E AVVIA L'ESPLOSIONE
+    screen.classList.add("released");
+
+    screen.classList.add("show-video");
+
+
+    // AVVIA IL VIDEO
+    // NON RICARICARE IL FILE CON video.load()
+
+    const playback = video.play();
+
+    if (playback !== undefined) {
+
+        playback.catch(error => {
+
+            console.error(
+                "Errore riproduzione video:",
+                error
+            );
+
+            showGalaxyBackground();
+
+        });
+
+    }
+
+}
+
+
+/* ===================================
+   SHOW ALBUM COVER
+=================================== */
+
+function showAlbumCover() {
+
+    if (coverShown) return;
+
+    coverShown = true;
+
+    // MOSTRA L'ALBUM SOPRA IL VIDEO ANCORA IN RIPRODUZIONE
+    screen.classList.add("show-cover");
+
+}
+
+function showGalaxyBackground() {
+
+    if (galaxyShown) return;
+
+    galaxyShown = true;
+
+    showAlbumCover();
+    video.pause();
+
+    starsAnimationActive = true;
+    resizeCanvas();
+    drawStars();
+    document.body.classList.add("galaxy-background");
+
+}
+
+function replayVideo() {
+
+    galaxyShown = false;
+    stopBackgroundAnimations();
+    document.body.classList.remove("galaxy-background");
+    video.currentTime = 0;
+
+    const playback = video.play();
+
+    if (playback !== undefined) {
+        playback.catch(error => {
+            console.error("Errore durante il replay del video:", error);
+            showGalaxyBackground();
+        });
+    }
+
+}
+
+document.getElementById("replay-video").addEventListener("click", replayVideo);
+
+
+/* ===================================
+   VIDEO EVENTS
+=================================== */
+
+// IL VIDEO È TERMINATO
+video.addEventListener("ended", () => {
+
+    showGalaxyBackground();
+
+});
+
+// MOSTRA L'ALBUM NEGLI ULTIMI 15 SECONDI DEL VIDEO
+video.addEventListener("timeupdate", () => {
+
+    const secondsRemaining = video.duration - video.currentTime;
+
+    if (
+        Number.isFinite(secondsRemaining) &&
+        secondsRemaining <= ALBUM_REVEAL_SECONDS_BEFORE_END
+    ) {
+        showAlbumCover();
+    }
+
+});
+
+
+// ERRORE DI RIPRODUZIONE
+video.addEventListener("error", () => {
+
+    if (releaseStarted) {
+
+        console.error(
+            "Errore durante la riproduzione di bigbang-web.mp4:",
+            video.error
+        );
+
+        showGalaxyBackground();
+
+    }
+
+});
+
+
+/* ===================================
+   BACKGROUND STARS
+=================================== */
+
+function resizeCanvas() {
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        1.5
+    );
+
+    canvas.width =
+        window.innerWidth * dpr;
+
+    canvas.height =
+        window.innerHeight * dpr;
+
+    canvas.style.width =
+        window.innerWidth + "px";
+
+    canvas.style.height =
+        window.innerHeight + "px";
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+
+    createStars();
+
+}
+
+
+/* ===================================
+   CREATE STARS
+=================================== */
+
+function createStars() {
+
+    stars = [];
+
+    // LIMITE PER EVITARE DI SOVRACCARICARE IL PC
+    const amount = Math.min(
+        1200,
+        Math.floor(
+            (window.innerWidth * window.innerHeight) / 2500
+        )
+    );
+
+    for (let i = 0; i < amount; i++) {
+
+        stars.push({
+
+            x: Math.random() * window.innerWidth,
+
+            y: Math.random() * window.innerHeight,
+
+            radius: Math.random() * 1.1 + .15,
+
+            opacity: Math.random() * .5 + .08,
+
+            speed: Math.random() * .008 + .002,
+
+            phase: Math.random() * Math.PI * 2
+
+        });
+
+    }
+
+}
+
+
+/* ===================================
+   DRAW STARS
+=================================== */
+
+function drawStars() {
+
+    if (!starsAnimationActive) return;
+
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+
+    animationFrame++;
+
+
+    stars.forEach(s => {
+
+        const opacity =
+            s.opacity +
+            Math.sin(
+                animationFrame * s.speed + s.phase
+            ) * .12;
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            s.x,
+            s.y,
+            s.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(255,255,255,${Math.max(0, opacity)})`;
+
+        ctx.fill();
+
+    });
+
+
+    rafId = requestAnimationFrame(drawStars);
+
+}
+
+
+/* ===================================
+   AVVIO
+=================================== */
+
+// CREA IL CIELO
+resizeCanvas();
+
+window.addEventListener("resize", () => {
+
+    if (!starsAnimationActive) return;
+
+    resizeCanvas();
+
+});
+
+
+// AVVIA LE STELLE
+drawStars();
+
+
+// AGGIORNA IL COUNTDOWN
+update();
+
+if (!releaseStarted) {
+    startCountdownMusic();
+}
+
+// AGGIORNAMENTO OGNI SECONDO
+const countdownInterval = setInterval(() => {
+
+    if (releaseStarted) {
+
+        clearInterval(countdownInterval);
+
+        return;
+
+    }
+
+    update();
+
+}, 1000);
+
+
 </script>
 
 </body>
