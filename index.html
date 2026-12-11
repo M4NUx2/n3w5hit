@@ -14,8 +14,8 @@
 
 <style>
 :root {
-    --white: #ffffff;
-    --black: #000000;
+    --white: #fff;
+    --black: #000;
 }
 
 * {
@@ -90,10 +90,8 @@ body.galaxy-background #screen {
     top: 50%;
     width: 10px;
     height: 10px;
-
     transform: translate(-50%, -50%);
     transition: opacity 1s ease;
-
     will-change: transform, opacity;
 }
 
@@ -102,7 +100,6 @@ body.galaxy-background #screen {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-
     background: white;
 
     box-shadow:
@@ -112,23 +109,20 @@ body.galaxy-background #screen {
         0 0 90px 25px rgba(255,255,255,.2);
 
     z-index: 3;
-}
 
-/* ===================================
-   LIGHT RAYS
-=================================== */
+    /* MORSE */
+    opacity: 1;
+    transition: opacity 0.03s linear;
+}
 
 .rays {
     position: absolute;
     width: 1px;
     height: 1px;
-
     left: 50%;
     top: 50%;
-
     transform: translate(-50%, -50%);
     z-index: 2;
-
     background: transparent;
 
     box-shadow:
@@ -141,13 +135,10 @@ body.galaxy-background #screen {
 #star-container::before {
     content: "";
     position: absolute;
-
     width: 900px;
     height: 900px;
-
     left: 50%;
     top: 50%;
-
     transform: translate(-50%, -50%);
 
     background: repeating-conic-gradient(
@@ -180,13 +171,10 @@ body.galaxy-background #screen {
 #star-container::after {
     content: "";
     position: absolute;
-
     width: 600px;
     height: 600px;
-
     left: 50%;
     top: 50%;
-
     transform: translate(-50%, -50%);
 
     background: radial-gradient(
@@ -207,7 +195,6 @@ body.galaxy-background #screen {
     position: absolute;
     bottom: 9%;
     left: 50%;
-
     transform: translateX(-50%);
 
     display: flex;
@@ -215,14 +202,10 @@ body.galaxy-background #screen {
     gap: 18px;
 
     z-index: 5;
-
     font-size: 13px;
     letter-spacing: 3px;
-
     color: rgba(255,255,255,.75);
-
     white-space: nowrap;
-
     transition: opacity .8s ease;
 }
 
@@ -264,9 +247,11 @@ body.galaxy-background #screen {
     background: #000;
     opacity: 0;
     visibility: hidden;
+
     transition:
         opacity 1.5s ease,
         visibility 0s linear 1.5s;
+
     will-change: opacity;
 }
 
@@ -294,7 +279,6 @@ body.galaxy-background #screen {
 
     opacity: 0;
     visibility: hidden;
-
     z-index: 10;
 
     transition: opacity 1.5s ease;
@@ -303,8 +287,8 @@ body.galaxy-background #screen {
 #cover {
     width: min(65vw, 390px);
     aspect-ratio: 1 / 1;
-
     object-fit: cover;
+
     border: 3px solid rgba(255,255,255,.95);
     outline: 1px solid rgba(255,255,255,.45);
     outline-offset: 6px;
@@ -323,6 +307,7 @@ body.galaxy-background #screen {
 
 #album-title {
     position: relative;
+
     font-family: 'Orbitron', 'Syne', sans-serif;
     font-size: clamp(35px, 7vw, 65px);
     font-weight: 900;
@@ -338,6 +323,7 @@ body.galaxy-background #screen {
         #ffffff 52%,
         #7da6d8 100%
     );
+
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -361,7 +347,6 @@ body.galaxy-background #screen {
 
 #listen {
     display: inline-block;
-
     margin-top: 8px;
     padding: 15px 35px;
 
@@ -392,11 +377,8 @@ body.galaxy-background #screen {
 #flash {
     position: absolute;
     inset: 0;
-
     background: white;
-
     z-index: 20;
-
     opacity: 0;
     pointer-events: none;
 }
@@ -440,6 +422,10 @@ body.galaxy-background #screen #video-screen {
     transform: scale(1);
 }
 
+/* ===================================
+   REPLAY VIDEO
+=================================== */
+
 #replay-video {
     position: absolute;
     right: 24px;
@@ -450,6 +436,7 @@ body.galaxy-background #screen #video-screen {
     border: 1px solid rgba(255,255,255,.55);
     background: rgba(0,0,0,.45);
     color: white;
+
     font: inherit;
     font-size: 10px;
     letter-spacing: 2px;
@@ -458,6 +445,7 @@ body.galaxy-background #screen #video-screen {
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
+
     transition:
         opacity .4s ease,
         transform .4s ease,
@@ -478,8 +466,11 @@ body.galaxy-background #replay-video {
     color: black;
 }
 
-@keyframes star-explode {
+/* ===================================
+   KEYFRAMES
+=================================== */
 
+@keyframes star-explode {
     0% {
         transform: translate(-50%, -50%) scale(1);
         opacity: 1;
@@ -504,7 +495,6 @@ body.galaxy-background #replay-video {
 }
 
 @keyframes flash {
-
     0% {
         opacity: 0;
     }
@@ -527,7 +517,6 @@ body.galaxy-background #replay-video {
 =================================== */
 
 @media(max-width: 600px) {
-
     #countdown {
         gap: 10px;
         bottom: 12%;
@@ -553,12 +542,10 @@ body.galaxy-background #replay-video {
 }
 
 @media(prefers-reduced-motion: reduce) {
-
     *, *::before, *::after {
         scroll-behavior: auto !important;
     }
 }
-
 </style>
 </head>
 
@@ -569,13 +556,10 @@ body.galaxy-background #replay-video {
 
 <main id="screen">
 
-    <!-- CENTRAL LIGHT -->
+    <!-- CENTRAL STAR -->
     <div id="star-container">
-
         <div class="rays"></div>
-
         <div id="star"></div>
-
     </div>
 
     <!-- COUNTDOWN -->
@@ -651,8 +635,12 @@ body.galaxy-background #replay-video {
 
     </section>
 
-    <button id="replay-video" type="button">BIG BANG</button>
+    <!-- REPLAY -->
+    <button id="replay-video" type="button">
+        BIG BANG
+    </button>
 
+    <!-- COUNTDOWN MUSIC -->
     <audio
         id="countdown-music"
         src="loop.mp3"
@@ -668,12 +656,14 @@ body.galaxy-background #replay-video {
    CONFIGURAZIONE
 =================================== */
 
-// INIZIO DEL COUNTDOWN
+// INIZIO COUNTDOWN
+
 const START_DATE = new Date(
     "2026-12-10T00:00:00+01:00"
 );
 
-// DATA DI USCITA
+// DATA USCITA ALBUM
+
 const RELEASE_DATE = new Date(
     "2026-12-24T19:00:00+01:00"
 );
@@ -686,21 +676,9 @@ const RELEASE_DATE = new Date(
 const screen = document.getElementById("screen");
 
 const video = document.getElementById("bigbang-video");
-const countdownMusic = document.getElementById("countdown-music");
-const COUNTDOWN_MUSIC_VOLUME = 0.35;
-const COUNTDOWN_MUSIC_FADE_DURATION = 4000;
 
-document.addEventListener("dragstart", event => {
-    if (event.target instanceof HTMLImageElement) {
-        event.preventDefault();
-    }
-});
-
-document.addEventListener("contextmenu", event => {
-    if (event.target instanceof HTMLImageElement) {
-        event.preventDefault();
-    }
-});
+const countdownMusic =
+    document.getElementById("countdown-music");
 
 const canvas = document.getElementById("universe");
 
@@ -708,13 +686,18 @@ const ctx = canvas.getContext("2d", {
     alpha: true
 });
 
-const starContainer = document.getElementById("star-container");
+const starContainer =
+    document.getElementById("star-container");
+
 const star = document.getElementById("star");
 
 const daysEl = document.getElementById("days");
 const hoursEl = document.getElementById("hours");
 const minutesEl = document.getElementById("minutes");
 const secondsEl = document.getElementById("seconds");
+
+const replayButton =
+    document.getElementById("replay-video");
 
 
 /* ===================================
@@ -724,78 +707,360 @@ const secondsEl = document.getElementById("seconds");
 let releaseStarted = false;
 let coverShown = false;
 let galaxyShown = false;
-const ALBUM_REVEAL_SECONDS_BEFORE_END = 15;
 
 let starsAnimationActive = true;
 let rafId = null;
 
 let stars = [];
-let animationFrame = 0;
+
 let countdownMusicPlayPending = false;
 
+const COUNTDOWN_MUSIC_VOLUME = 0.35;
+const COUNTDOWN_MUSIC_FADE_DURATION = 4000;
+
+
+/* ===================================
+   MORSE TRANSMISSION
+=================================== */
+
+// DURATA DI UN PUNTO
+
+const MORSE_UNIT = 180;
+
+// LE QUATTRO FRASI
+
+const MORSE_PHRASES = [
+
+    "Dopo il Big Bang nascerà una stella. E questa volta avrà il mio nome.",
+
+    "Ogni stella muore due volte: quando si spegne e quando nessuno la ricorda.",
+
+    "Il futuro è soltanto il passato che non abbiamo ancora vissuto.",
+
+    "Quando tutto sarà silenzio, resterà soltanto l'eco."
+
+];
+
+// ALFABETO MORSE INTERNAZIONALE
+
+const MORSE_CODE = {
+
+    A: ".-",
+    B: "-...",
+    C: "-.-.",
+    D: "-..",
+    E: ".",
+    F: "..-.",
+    G: "--.",
+    H: "....",
+    I: "..",
+    J: ".---",
+    K: "-.-",
+    L: ".-..",
+    M: "--",
+    N: "-.",
+    O: "---",
+    P: ".--.",
+    Q: "--.-",
+    R: ".-.",
+    S: "...",
+    T: "-",
+    U: "..-",
+    V: "...-",
+    W: ".--",
+    X: "-..-",
+    Y: "-.--",
+    Z: "--.."
+
+};
+
+// STATO TRASMISSIONE
+
+let morseActive = true;
+
+
+/* ===================================
+   MORSE UTILITIES
+=================================== */
+
+function morseWait(duration) {
+
+    return new Promise(resolve => {
+        setTimeout(resolve, duration);
+    });
+
+}
+
+
+// RIMUOVE ACCENTI E CARATTERI NON NECESSARI
+
+function normalizeMorseText(text) {
+
+    return text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/[^A-Z ]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+}
+
+
+// ACCENSIONE E SPEGNIMENTO DELLA STELLA
+
+async function morseFlash(duration) {
+
+    if (!morseActive || releaseStarted) return;
+
+    star.style.opacity = "1";
+
+    await morseWait(duration);
+
+    star.style.opacity = "0";
+
+}
+
+
+/* ===================================
+   TRANSMISSIONE DI UNA FRASE
+=================================== */
+
+async function transmitMorsePhrase(phrase) {
+
+    const text = normalizeMorseText(phrase);
+
+    for (let i = 0; i < text.length; i++) {
+
+        if (!morseActive || releaseStarted) return;
+
+        const character = text[i];
+
+        // SPAZIO TRA LE PAROLE
+
+        if (character === " ") {
+
+            await morseWait(MORSE_UNIT * 7);
+
+            continue;
+
+        }
+
+        const symbols = MORSE_CODE[character];
+
+        if (!symbols) continue;
+
+
+        // TRASMISSIONE DEI SIMBOLI
+
+        for (let j = 0; j < symbols.length; j++) {
+
+            if (!morseActive || releaseStarted) return;
+
+            const symbol = symbols[j];
+
+            // PUNTO = 1 UNITÀ
+            // LINEA = 3 UNITÀ
+
+            const duration =
+                symbol === "."
+                    ? MORSE_UNIT
+                    : MORSE_UNIT * 3;
+
+            await morseFlash(duration);
+
+
+            // SPAZIO TRA I SIMBOLI
+
+            if (j < symbols.length - 1) {
+
+                await morseWait(MORSE_UNIT);
+
+            }
+
+        }
+
+
+        // SPAZIO TRA LE LETTERE
+
+        if (
+            i < text.length - 1 &&
+            text[i + 1] !== " "
+        ) {
+
+            await morseWait(MORSE_UNIT * 3);
+
+        }
+
+    }
+
+}
+
+
+/* ===================================
+   MORSE LOOP
+=================================== */
+
+async function startMorseTransmission() {
+
+    star.style.opacity = "0";
+
+    while (morseActive && !releaseStarted) {
+
+        // SCORRE LE QUATTRO FRASI
+
+        for (const phrase of MORSE_PHRASES) {
+
+            if (!morseActive || releaseStarted) break;
+
+            await transmitMorsePhrase(phrase);
+
+            if (!morseActive || releaseStarted) break;
+
+
+            // PAUSA DI 5 SECONDI TRA LE FRASI
+
+            await morseWait(5000);
+
+        }
+
+    }
+
+    // RIPRISTINA LA STELLA QUANDO TERMINA
+
+    star.style.opacity = "1";
+
+}
+
+// AVVIO AUTOMATICO
+
+startMorseTransmission();
+
+
+/* ===================================
+   AUDIO COUNTDOWN
+=================================== */
 
 function onCountdownMusicPlaying() {
+
     countdownMusicPlayPending = false;
-    document.removeEventListener("pointerdown", retryCountdownMusic);
-    document.removeEventListener("keydown", retryCountdownMusic);
+
+    document.removeEventListener(
+        "pointerdown",
+        retryCountdownMusic
+    );
+
+    document.removeEventListener(
+        "keydown",
+        retryCountdownMusic
+    );
+
 }
+
 
 function retryCountdownMusic() {
+
     startCountdownMusic();
+
 }
 
+
 function startCountdownMusic() {
-    if (releaseStarted || !countdownMusic.paused || countdownMusicPlayPending) return;
+
+    if (
+        releaseStarted ||
+        !countdownMusic.paused ||
+        countdownMusicPlayPending
+    ) return;
 
     countdownMusic.volume = COUNTDOWN_MUSIC_VOLUME;
+
     countdownMusicPlayPending = true;
 
     const playback = countdownMusic.play();
 
     if (playback !== undefined) {
+
         playback.catch(error => {
+
             countdownMusicPlayPending = false;
+
             console.warn(
-                "Impossibile avviare loop.mp3 in automatico. Tocca o premi un tasto per riprovare.",
+                "Impossibile avviare loop.mp3 automaticamente.",
                 error
             );
+
         });
+
     }
+
 }
 
+
 function fadeOutCountdownMusic() {
-    document.removeEventListener("pointerdown", retryCountdownMusic);
-    document.removeEventListener("keydown", retryCountdownMusic);
+
+    document.removeEventListener(
+        "pointerdown",
+        retryCountdownMusic
+    );
+
+    document.removeEventListener(
+        "keydown",
+        retryCountdownMusic
+    );
 
     if (countdownMusic.paused) return;
 
     const startVolume = countdownMusic.volume;
+
     const fadeStart = performance.now();
 
     function updateFade(now) {
+
         const progress = Math.min(
             (now - fadeStart) / COUNTDOWN_MUSIC_FADE_DURATION,
             1
         );
 
-        countdownMusic.volume = startVolume * (1 - progress);
+        countdownMusic.volume =
+            startVolume * (1 - progress);
 
         if (progress < 1) {
+
             requestAnimationFrame(updateFade);
+
             return;
+
         }
 
         countdownMusic.pause();
+
         countdownMusic.currentTime = 0;
+
         countdownMusic.volume = COUNTDOWN_MUSIC_VOLUME;
+
     }
 
     requestAnimationFrame(updateFade);
+
 }
 
-countdownMusic.addEventListener("playing", onCountdownMusicPlaying, { once: true });
-document.addEventListener("pointerdown", retryCountdownMusic);
-document.addEventListener("keydown", retryCountdownMusic);
+
+countdownMusic.addEventListener(
+    "playing",
+    onCountdownMusicPlaying,
+    { once: true }
+);
+
+document.addEventListener(
+    "pointerdown",
+    retryCountdownMusic
+);
+
+document.addEventListener(
+    "keydown",
+    retryCountdownMusic
+);
 
 
 /* ===================================
@@ -813,442 +1078,29 @@ function update() {
 
 
     // RILASCIO
+
     if (remaining <= 0) {
 
         startRelease();
 
         return;
+
     }
 
 
     // COUNTDOWN
-    const totalSeconds = Math.floor(remaining / 1000);
 
-    const days = Math.floor(totalSeconds / 86400);
+    const totalSeconds = Math.floor(
+        remaining / 1000
+    );
+
+    const days = Math.floor(
+        totalSeconds / 86400
+    );
 
     const hours = Math.floor(
         (totalSeconds % 86400) / 3600
     );
 
     const minutes = Math.floor(
-        (totalSeconds % 3600) / 60
-    );
-
-    const seconds = totalSeconds % 60;
-
-
-    daysEl.textContent =
-        String(days).padStart(2, "0");
-
-    hoursEl.textContent =
-        String(hours).padStart(2, "0");
-
-    minutesEl.textContent =
-        String(minutes).padStart(2, "0");
-
-    secondsEl.textContent =
-        String(seconds).padStart(2, "0");
-
-
-    // PROGRESSO TEMPORALE
-    const totalDuration =
-        RELEASE_DATE.getTime() - START_DATE.getTime();
-
-    const elapsed =
-        now.getTime() - START_DATE.getTime();
-
-    const progress = Math.max(
-        0,
-        Math.min(1, elapsed / totalDuration)
-    );
-
-
-    // CRESCITA GIORNALIERA
-    const dayLength = 86400000;
-
-    const durationDays = Math.max(
-        1,
-        Math.ceil(totalDuration / dayLength)
-    );
-
-    const elapsedDays = Math.max(
-        0,
-        elapsed / dayLength
-    );
-
-    const completedDays = Math.min(
-        durationDays,
-        Math.floor(elapsedDays)
-    );
-
-    const dayProgress = Math.min(
-        1,
-        elapsedDays - completedDays
-    );
-
-    const dailyGrowth = 2.8 / durationDays;
-
-    const scale =
-        1 +
-        completedDays * dailyGrowth +
-        dayProgress * dailyGrowth * .25;
-
-
-    // DIMENSIONE DELLA STELLA
-    starContainer.style.transform =
-        `translate(-50%, -50%) scale(${scale})`;
-
-
-    // LUMINOSITÀ
-    const brightness = 1 + progress * 5;
-
-    star.style.filter =
-        `brightness(${brightness})`;
-
-
-    // ALONE LUMINOSO
-    star.style.boxShadow = `
-        0 0 ${5 + progress * 30}px ${2 + progress * 12}px white,
-        0 0 ${15 + progress * 100}px ${5 + progress * 30}px rgba(255,255,255,.9),
-        0 0 ${40 + progress * 220}px ${12 + progress * 80}px rgba(255,255,255,.5),
-        0 0 ${90 + progress * 400}px ${25 + progress * 150}px rgba(255,255,255,.2)
-    `;
-
-}
-
-
-/* ===================================
-   STOP BACKGROUND ANIMATIONS
-=================================== */
-
-function stopBackgroundAnimations() {
-
-    // FERMA IL CANVAS
-    starsAnimationActive = false;
-
-    if (rafId !== null) {
-
-        cancelAnimationFrame(rafId);
-
-        rafId = null;
-
-    }
-
-}
-
-
-/* ===================================
-   START RELEASE
-=================================== */
-
-function startRelease() {
-
-    if (releaseStarted) return;
-
-    releaseStarted = true;
-
-    fadeOutCountdownMusic();
-
-    // FERMA TUTTE LE ANIMAZIONI NON NECESSARIE
-    stopBackgroundAnimations();
-
-
-    // NASCONDE IL COUNTDOWN E AVVIA L'ESPLOSIONE
-    screen.classList.add("released");
-
-    screen.classList.add("show-video");
-
-
-    // AVVIA IL VIDEO
-    // NON RICARICARE IL FILE CON video.load()
-
-    const playback = video.play();
-
-    if (playback !== undefined) {
-
-        playback.catch(error => {
-
-            console.error(
-                "Errore riproduzione video:",
-                error
-            );
-
-            showGalaxyBackground();
-
-        });
-
-    }
-
-}
-
-
-/* ===================================
-   SHOW ALBUM COVER
-=================================== */
-
-function showAlbumCover() {
-
-    if (coverShown) return;
-
-    coverShown = true;
-
-    // MOSTRA L'ALBUM SOPRA IL VIDEO ANCORA IN RIPRODUZIONE
-    screen.classList.add("show-cover");
-
-}
-
-function showGalaxyBackground() {
-
-    if (galaxyShown) return;
-
-    galaxyShown = true;
-
-    showAlbumCover();
-    video.pause();
-
-    starsAnimationActive = true;
-    resizeCanvas();
-    drawStars();
-    document.body.classList.add("galaxy-background");
-
-}
-
-function replayVideo() {
-
-    galaxyShown = false;
-    stopBackgroundAnimations();
-    document.body.classList.remove("galaxy-background");
-    video.currentTime = 0;
-
-    const playback = video.play();
-
-    if (playback !== undefined) {
-        playback.catch(error => {
-            console.error("Errore durante il replay del video:", error);
-            showGalaxyBackground();
-        });
-    }
-
-}
-
-document.getElementById("replay-video").addEventListener("click", replayVideo);
-
-
-/* ===================================
-   VIDEO EVENTS
-=================================== */
-
-// IL VIDEO È TERMINATO
-video.addEventListener("ended", () => {
-
-    showGalaxyBackground();
-
-});
-
-// MOSTRA L'ALBUM NEGLI ULTIMI 15 SECONDI DEL VIDEO
-video.addEventListener("timeupdate", () => {
-
-    const secondsRemaining = video.duration - video.currentTime;
-
-    if (
-        Number.isFinite(secondsRemaining) &&
-        secondsRemaining <= ALBUM_REVEAL_SECONDS_BEFORE_END
-    ) {
-        showAlbumCover();
-    }
-
-});
-
-
-// ERRORE DI RIPRODUZIONE
-video.addEventListener("error", () => {
-
-    if (releaseStarted) {
-
-        console.error(
-            "Errore durante la riproduzione di bigbang-web.mp4:",
-            video.error
-        );
-
-        showGalaxyBackground();
-
-    }
-
-});
-
-
-/* ===================================
-   BACKGROUND STARS
-=================================== */
-
-function resizeCanvas() {
-
-    const dpr = Math.min(
-        window.devicePixelRatio || 1,
-        1.5
-    );
-
-    canvas.width =
-        window.innerWidth * dpr;
-
-    canvas.height =
-        window.innerHeight * dpr;
-
-    canvas.style.width =
-        window.innerWidth + "px";
-
-    canvas.style.height =
-        window.innerHeight + "px";
-
-    ctx.setTransform(
-        dpr,
-        0,
-        0,
-        dpr,
-        0,
-        0
-    );
-
-    createStars();
-
-}
-
-
-/* ===================================
-   CREATE STARS
-=================================== */
-
-function createStars() {
-
-    stars = [];
-
-    // LIMITE PER EVITARE DI SOVRACCARICARE IL PC
-    const amount = Math.min(
-        1200,
-        Math.floor(
-            (window.innerWidth * window.innerHeight) / 2500
-        )
-    );
-
-    for (let i = 0; i < amount; i++) {
-
-        stars.push({
-
-            x: Math.random() * window.innerWidth,
-
-            y: Math.random() * window.innerHeight,
-
-            radius: Math.random() * 1.1 + .15,
-
-            opacity: Math.random() * .5 + .08,
-
-            speed: Math.random() * .008 + .002,
-
-            phase: Math.random() * Math.PI * 2
-
-        });
-
-    }
-
-}
-
-
-/* ===================================
-   DRAW STARS
-=================================== */
-
-function drawStars() {
-
-    if (!starsAnimationActive) return;
-
-
-    ctx.clearRect(
-        0,
-        0,
-        window.innerWidth,
-        window.innerHeight
-    );
-
-
-    animationFrame++;
-
-
-    stars.forEach(s => {
-
-        const opacity =
-            s.opacity +
-            Math.sin(
-                animationFrame * s.speed + s.phase
-            ) * .12;
-
-
-        ctx.beginPath();
-
-        ctx.arc(
-            s.x,
-            s.y,
-            s.radius,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle =
-            `rgba(255,255,255,${Math.max(0, opacity)})`;
-
-        ctx.fill();
-
-    });
-
-
-    rafId = requestAnimationFrame(drawStars);
-
-}
-
-
-/* ===================================
-   AVVIO
-=================================== */
-
-// CREA IL CIELO
-resizeCanvas();
-
-window.addEventListener("resize", () => {
-
-    if (!starsAnimationActive) return;
-
-    resizeCanvas();
-
-});
-
-
-// AVVIA LE STELLE
-drawStars();
-
-
-// AGGIORNA IL COUNTDOWN
-update();
-
-if (!releaseStarted) {
-    startCountdownMusic();
-}
-
-// AGGIORNAMENTO OGNI SECONDO
-const countdownInterval = setInterval(() => {
-
-    if (releaseStarted) {
-
-        clearInterval(countdownInterval);
-
-        return;
-
-    }
-
-    update();
-
-}, 1000);
-
-
-</script>
-
-</body>
-</html>
+   
