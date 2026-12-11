@@ -4,39 +4,1638 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
 
-<title>SOON</title>
+<title>L∞P — M4NU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --white: #ffffff;
+    --black: #000000;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+img {
+    -webkit-user-drag: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--black);
 }
 
 body {
-    width: 100%;
-    height: 100vh;
-    background: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
+    color: white;
+    font-family: 'Space Mono', monospace;
 }
 
-h1 {
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(50px, 12vw, 150px);
-    font-weight: 900;
-    letter-spacing: -5px;
+/* ===================================
+   BACKGROUND
+=================================== */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
 }
+
+body.galaxy-background #universe {
+    opacity: 1;
+}
+
+/* ===================================
+   MAIN SCREEN
+=================================== */
+
+#screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    z-index: 1;
+}
+
+body.galaxy-background #screen {
+    background: transparent;
+}
+
+/* ===================================
+   CENTRAL STAR
+=================================== */
+
+#star-container {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+
+    transform: translate(-50%, -50%);
+    transition: opacity 1s ease;
+
+    will-change: transform, opacity;
+}
+
+#star.morse-active {
+    transition: none;
+}
+
+#star.morse-off {
+    opacity: 0;
+}
+
+#star {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 5px 2px white,
+        0 0 15px 5px rgba(255,255,255,.9),
+        0 0 40px 12px rgba(255,255,255,.5),
+        0 0 90px 25px rgba(255,255,255,.2);
+
+    z-index: 3;
+}
+
+#star.last-day-transition {
+    animation: star-white-to-blue 3s ease-in-out both;
+}
+
+#star.last-day-unstable {
+    animation: star-blue-instability 1.8s ease-in-out infinite;
+}
+
+@keyframes star-white-to-blue {
+    from {
+        background-color: #ffffff;
+        box-shadow:
+            0 0 5px 2px #ffffff,
+            0 0 15px 5px rgba(255,255,255,.9),
+            0 0 40px 12px rgba(255,255,255,.5),
+            0 0 90px 25px rgba(255,255,255,.2);
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+    45% {
+        background-color: #c6e7ff;
+        box-shadow:
+            0 0 10px 4px #a5d9ff,
+            0 0 30px 11px rgba(67,160,255,.9),
+            0 0 70px 23px rgba(42,126,255,.55),
+            0 0 140px 44px rgba(42,126,255,.3);
+        filter: brightness(1.2);
+        transform: scale(.88);
+    }
+
+    to {
+        background-color: #318cff;
+        box-shadow:
+            0 0 12px 5px #5db0ff,
+            0 0 36px 14px rgba(48,142,255,.95),
+            0 0 82px 28px rgba(31,111,255,.65),
+            0 0 160px 50px rgba(31,111,255,.35);
+        filter: brightness(1.1);
+        transform: scale(1.15);
+    }
+}
+
+@keyframes star-blue-instability {
+    0%, 100% {
+        background-color: #318cff;
+        box-shadow:
+            0 0 12px 5px #5db0ff,
+            0 0 36px 14px rgba(48,142,255,.95),
+            0 0 82px 28px rgba(31,111,255,.65),
+            0 0 160px 50px rgba(31,111,255,.35);
+        filter: brightness(1.1);
+        transform: translate(0, 0) scale(1.15);
+        opacity: 1;
+    }
+
+    12% {
+        transform: translate(1px, -1px) scale(1.28);
+        filter: brightness(1.5);
+        opacity: .8;
+    }
+
+    24% {
+        background-color: #1768db;
+        box-shadow:
+            0 0 5px 2px #4c9cff,
+            0 0 20px 8px rgba(31,111,255,.8),
+            0 0 52px 18px rgba(20,82,220,.5),
+            0 0 100px 34px rgba(20,82,220,.25);
+        transform: translate(-1px, 1px) scale(.92);
+        filter: brightness(.8);
+        opacity: .95;
+    }
+
+    39% {
+        transform: translate(0, -1px) scale(1.08);
+        filter: brightness(1.25);
+        opacity: .72;
+    }
+
+    55% {
+        background-color: #4aa5ff;
+        box-shadow:
+            0 0 15px 6px #75bdff,
+            0 0 44px 17px rgba(48,142,255,1),
+            0 0 96px 34px rgba(31,111,255,.72),
+            0 0 180px 58px rgba(31,111,255,.4);
+        transform: translate(1px, 0) scale(1.32);
+        filter: brightness(1.4);
+        opacity: 1;
+    }
+
+    73% {
+        transform: translate(-1px, -1px) scale(1.02);
+        filter: brightness(.9);
+        opacity: .82;
+    }
+
+    86% {
+        background-color: #2879e8;
+        transform: translate(0, 1px) scale(.95);
+        filter: brightness(1.2);
+        opacity: .92;
+    }
+}
+
+/* ===================================
+   LIGHT RAYS
+=================================== */
+
+.rays {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+
+    background: transparent;
+
+    box-shadow:
+        0 -190px 1px 0 rgba(255,255,255,.05),
+        0 190px 1px 0 rgba(255,255,255,.05),
+        -190px 0 1px 0 rgba(255,255,255,.05),
+        190px 0 1px 0 rgba(255,255,255,.05);
+}
+
+#star-container::before {
+    content: "";
+    position: absolute;
+
+    width: 900px;
+    height: 900px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255,255,255,.018) .4deg,
+        transparent 1deg,
+        transparent 8deg,
+        rgba(255,255,255,.06) 8.15deg,
+        transparent 8.4deg
+    );
+
+    mask-image: radial-gradient(
+        circle,
+        black 0%,
+        rgba(0,0,0,.7) 15%,
+        transparent 65%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        circle,
+        black 0%,
+        rgba(0,0,0,.7) 15%,
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+#star-container::after {
+    content: "";
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,.25) 0%,
+        rgba(255,255,255,.06) 12%,
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+/* ===================================
+   COUNTDOWN
+=================================== */
+
+#countdown {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    z-index: 5;
+
+    font-size: 13px;
+    letter-spacing: 3px;
+
+    color: rgba(255,255,255,.75);
+
+    white-space: nowrap;
+
+    transition: opacity .8s ease;
+}
+
+.time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.number {
+    font-size: 22px;
+    color: white;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    font-size: 10px;
+    color: rgba(225,235,255,.88);
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(155,195,255,.35);
+}
+
+.separator {
+    color: #444;
+    align-self: flex-start;
+    padding-top: 2px;
+}
+
+/* ===================================
+   VIDEO SCREEN
+=================================== */
+
+#video-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #000;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 1.5s ease,
+        visibility 0s linear 1.5s;
+    will-change: opacity;
+}
+
+#bigbang-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ===================================
+   RELEASE SCREEN
+=================================== */
+
+#release {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 10;
+
+    transition: opacity 1.5s ease;
+}
+
+#cover {
+    width: min(65vw, 390px);
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,.95);
+    outline: 1px solid rgba(255,255,255,.45);
+    outline-offset: 6px;
+
+    opacity: 0;
+    transform: scale(.88);
+
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.25),
+        0 0 80px rgba(255,255,255,.18);
+
+    transition:
+        opacity 2s ease,
+        transform 2s cubic-bezier(.16,1,.3,1);
+}
+
+#album-title {
+    position: relative;
+    font-family: 'Orbitron', 'Syne', sans-serif;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 12px;
+    padding-left: 12px;
+    text-transform: uppercase;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dbeaff 38%,
+        #ffffff 52%,
+        #7da6d8 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.9),
+        0 3px 0 rgba(125,166,216,.7),
+        0 7px 18px rgba(125,166,216,.55),
+        0 0 28px rgba(201,226,255,.35);
+
+    transform: perspective(300px) rotateX(8deg);
+    filter: drop-shadow(0 0 8px rgba(190,220,255,.25));
+}
+
+#artist {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #777;
+    margin-top: -22px;
+}
+
+#listen {
+    display: inline-block;
+
+    margin-top: 8px;
+    padding: 15px 35px;
+
+    border: 1px solid rgba(255,255,255,.5);
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+}
+
+#listen:hover {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+/* ===================================
+   FLASH
+=================================== */
+
+#flash {
+    position: absolute;
+    inset: 0;
+
+    background: white;
+
+    z-index: 20;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ===================================
+   RELEASE ANIMATIONS
+=================================== */
+
+#screen.released #star-container {
+    animation: star-explode 1.7s ease-in forwards;
+    transition: none;
+}
+
+#screen.released #flash {
+    animation: flash 1.8s ease-out forwards;
+}
+
+#screen.released #countdown {
+    opacity: 0;
+}
+
+#screen.show-video #video-screen {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+body.galaxy-background #screen #video-screen {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s, 1.5s;
+}
+
+#screen.show-cover #release {
+    visibility: visible;
+    opacity: 1;
+}
+
+#screen.show-cover #cover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#replay-video {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 12;
+
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,.55);
+    background: rgba(0,0,0,.45);
+    color: white;
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity .4s ease,
+        transform .4s ease,
+        visibility 0s linear .4s,
+        background .3s ease,
+        color .3s ease;
+}
+
+body.galaxy-background #replay-video {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0s;
+}
+
+#replay-video:hover {
+    background: white;
+    color: black;
+}
+
+@keyframes star-explode {
+
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    30% {
+        transform: translate(-50%, -50%) scale(5);
+        opacity: 1;
+        filter: brightness(3);
+    }
+
+    65% {
+        transform: translate(-50%, -50%) scale(35);
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(100);
+        opacity: 0;
+    }
+}
+
+@keyframes flash {
+
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: .95;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width: 600px) {
+
+    #countdown {
+        gap: 10px;
+        bottom: 12%;
+    }
+
+    .number {
+        font-size: 17px;
+    }
+
+    .unit {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    #cover {
+        width: 78vw;
+    }
+
+    #star-container::before {
+        width: 600px;
+        height: 600px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>SOON</h1>
+<!-- BACKGROUND STARS -->
+<canvas id="universe"></canvas>
+
+<main id="screen">
+
+    <!-- CENTRAL LIGHT -->
+    <div id="star-container">
+
+        <div class="rays"></div>
+
+        <div id="star"></div>
+
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown">
+
+        <div class="time">
+            <span class="number" id="days">14</span>
+            <span class="unit">GIORNI</span>
+        </div>
+
+        <span class="separator">:</span>
+
+        <div class="time">
+            <span class="number" id="hours">00</span>
+            <span class="unit">ORE</span>
+        </div>
+
+        <span class="separator">:</span>
+
+        <div class="time">
+            <span class="number" id="minutes">00</span>
+            <span class="unit">MINUTI</span>
+        </div>
+
+        <span class="separator">:</span>
+
+        <div class="time">
+            <span class="number" id="seconds">00</span>
+            <span class="unit">SECONDI</span>
+        </div>
+
+    </div>
+
+    <!-- FLASH -->
+    <div id="flash"></div>
+
+    <!-- BIG BANG VIDEO -->
+    <div id="video-screen">
+
+        <video
+            id="bigbang-video"
+            src="bigbang-web.mp4"
+            muted
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+        ></video>
+
+    </div>
+
+    <!-- ALBUM RELEASE -->
+    <section id="release">
+
+        <img
+            id="cover"
+            src="cover.webp"
+            alt="L∞P — M4NU"
+            draggable="false"
+        >
+
+        <div id="album-title">L∞P</div>
+
+        <div id="artist">M4NU</div>
+
+        <a
+            id="listen"
+            href="https://untitled.stream/library/project/dTNSfhHqIUdtJEjaKj2DQ"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            ASCOLTA ORA
+        </a>
+
+    </section>
+
+    <button id="replay-video" type="button">BIG BANG</button>
+
+    <audio
+        id="countdown-music"
+        src="loop.mp3"
+        preload="auto"
+        loop
+    ></audio>
+
+    <audio
+        id="bigbang-music"
+        src="BANGBANG.mp3"
+        preload="auto"
+    ></audio>
+
+</main>
+
+<script>
+
+/* ===================================
+   CONFIGURAZIONE
+=================================== */
+
+// INIZIO DEL COUNTDOWN
+const START_DATE = new Date(
+    "2026-12-10T00:00:00+01:00"
+);
+
+// DATA DI USCITA
+const RELEASE_DATE = new Date(
+    "2026-12-24T19:00:00+01:00"
+);
+
+const RELEASE_DAY_ITALY = new Date(
+    RELEASE_DATE.getTime() + 60 * 60 * 1000
+).toISOString().slice(0, 10);
+const LAST_DAY_START = new Date(
+    `${RELEASE_DAY_ITALY}T00:00:00+01:00`
+);
+
+const MORSE_START_DATE = START_DATE;
+const MORSE_UNIT_MS = 250;
+const MORSE_PHRASE_GAP_MS = 5 * 60 * 1000;
+const MORSE_PHRASES = [
+    "-.. .- .--. --- / .. .-.. / -... .. --. / -... .- -. --. / -. .- ... -.-. . .-. .- / ..- -. .- / ... - . .-.. .-.. .- / . / --.- ..- . ... - .- / ...- --- .-.. - .- / .- ...- .-. .- / .. .-.. / -- .. --- / -. --- -- .",
+    "--- --. -. .. / ... - . .-.. .-.. .- / -- ..- --- .-. . / -.. ..- . / ...- --- .-.. - . / --.- ..- .- -. -.. --- / ... .. / ... .--. . --. -. . / . / --.- ..- .- -. -.. --- / -. . ... ... ..- -. --- / .-.. .- / .-. .. -.-. --- .-. -.. .-",
+    ".. .-.. / ..-. ..- - ..- .-. --- / . / ... --- .-.. - .- -. - --- / .. .-.. / .--. .- ... ... .- - --- / -.-. .... . / -. --- -. / .- -... -... .. .- -- --- / .- -. -.-. --- .-. .- / ...- .. ... ...- ..- - ---",
+    "--.- ..- .- -. -.. --- / - ..- - - --- / ... .- .-. .- / ... .. .-.. . -. --.. .. --- / .-. . ... - . .-. .- / ... --- .-.. - .- -. - --- / .-.. .----. . -.-. ---"
+];
+
+
+/* ===================================
+   ELEMENTI
+=================================== */
+
+const screen = document.getElementById("screen");
+
+const video = document.getElementById("bigbang-video");
+const countdownMusic = document.getElementById("countdown-music");
+const bigbangMusic = document.getElementById("bigbang-music");
+const COUNTDOWN_MUSIC_VOLUME = 0.35;
+const COUNTDOWN_MUSIC_FADE_DURATION = 4000;
+const BIGBANG_MUSIC_FADE_DURATION = 4000;
+
+document.addEventListener("dragstart", event => {
+    if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("contextmenu", event => {
+    if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+    }
+});
+
+const canvas = document.getElementById("universe");
+
+const ctx = canvas.getContext("2d", {
+    alpha: true
+});
+
+const starContainer = document.getElementById("star-container");
+const star = document.getElementById("star");
+
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+
+/* ===================================
+   STATO
+=================================== */
+
+let releaseStarted = false;
+let coverShown = false;
+let galaxyShown = false;
+const ALBUM_REVEAL_TIME_SECONDS = 13.71;
+
+let starsAnimationActive = true;
+let rafId = null;
+
+let stars = [];
+let animationFrame = 0;
+let countdownMusicPlayPending = false;
+let bigbangMusicPlayPending = false;
+let countdownMusicNeedsGesture = false;
+let bigbangMusicNeedsGesture = false;
+let bigbangMusicShouldPlay = false;
+let bigbangMusicFadeFrame = null;
+let morseTimeoutId = null;
+let lastDayTimeoutId = null;
+const LAST_DAY_TRANSITION_MS = 3000;
+const LAST_DAY_UNSTABLE_CYCLE_MS = 1800;
+
+function createMorsePhraseSchedule(phrase) {
+    const events = [];
+    let time = 0;
+    const words = phrase.split(" / ");
+
+    words.forEach((word, wordIndex) => {
+        const letters = word.split(" ");
+
+        letters.forEach((letter, letterIndex) => {
+            letter.split("").forEach((symbol, symbolIndex, symbols) => {
+                events.push({ time, lit: true });
+
+                time += MORSE_UNIT_MS * (symbol === "-" ? 3 : 1);
+                events.push({ time, lit: false });
+
+                if (symbolIndex < symbols.length - 1) {
+                    time += MORSE_UNIT_MS;
+                }
+            });
+
+            if (letterIndex < letters.length - 1) {
+                time += MORSE_UNIT_MS * 3;
+            }
+        });
+
+        if (wordIndex < words.length - 1) {
+            time += MORSE_UNIT_MS * 7;
+        }
+    });
+
+    return { events, duration: time };
+}
+
+const morseSchedule = [];
+let morseCycleDuration = 0;
+
+MORSE_PHRASES.forEach(phrase => {
+    const phraseSchedule = createMorsePhraseSchedule(phrase);
+
+    phraseSchedule.events.forEach(event => {
+        morseSchedule.push({
+            time: morseCycleDuration + event.time,
+            lit: event.lit
+        });
+    });
+
+    morseSchedule.push({
+        time: morseCycleDuration + phraseSchedule.duration,
+        lit: true
+    });
+
+    morseCycleDuration += phraseSchedule.duration + MORSE_PHRASE_GAP_MS;
+});
+
+function updateMorseStar() {
+    if (releaseStarted) return;
+
+    const now = Date.now();
+    const untilLastDay = LAST_DAY_START.getTime() - now;
+
+    if (untilLastDay <= 0) {
+        startLastDayStar();
+        return;
+    }
+
+    const elapsed = now - MORSE_START_DATE.getTime();
+
+    if (elapsed < 0) {
+        star.classList.remove("morse-active", "morse-off");
+        morseTimeoutId = setTimeout(
+            updateMorseStar,
+            Math.max(1, Math.min(-elapsed, untilLastDay))
+        );
+        return;
+    }
+
+    const cycleTime = elapsed % morseCycleDuration;
+    let low = 0;
+    let high = morseSchedule.length;
+
+    while (low < high) {
+        const middle = Math.floor((low + high) / 2);
+
+        if (morseSchedule[middle].time <= cycleTime) {
+            low = middle + 1;
+        } else {
+            high = middle;
+        }
+    }
+
+    const activeEvent = morseSchedule[low - 1];
+    const nextEventTime = low < morseSchedule.length
+        ? morseSchedule[low].time
+        : morseCycleDuration;
+
+    star.classList.add("morse-active");
+    star.classList.toggle("morse-off", !activeEvent.lit);
+    morseTimeoutId = setTimeout(
+        updateMorseStar,
+        Math.max(1, Math.min(nextEventTime - cycleTime, untilLastDay))
+    );
+}
+
+function startLastDayStar() {
+    stopMorseSequence();
+    star.style.removeProperty("filter");
+    star.style.removeProperty("box-shadow");
+
+    const transitionElapsed = Date.now() - LAST_DAY_START.getTime();
+
+    if (transitionElapsed < LAST_DAY_TRANSITION_MS) {
+        star.style.animationDelay = `-${transitionElapsed}ms`;
+        star.classList.add("last-day-transition");
+        lastDayTimeoutId = setTimeout(
+            startUnstableBlueStar,
+            LAST_DAY_TRANSITION_MS - transitionElapsed
+        );
+        return;
+    }
+
+    startUnstableBlueStar();
+}
+
+function startUnstableBlueStar() {
+    const instabilityElapsed = Math.max(
+        0,
+        Date.now() - LAST_DAY_START.getTime() - LAST_DAY_TRANSITION_MS
+    );
+
+    star.classList.remove("last-day-transition");
+    star.style.animationDelay =
+        `-${instabilityElapsed % LAST_DAY_UNSTABLE_CYCLE_MS}ms`;
+    star.classList.add("last-day-unstable");
+    lastDayTimeoutId = null;
+}
+
+function stopMorseSequence() {
+    if (morseTimeoutId !== null) {
+        clearTimeout(morseTimeoutId);
+        morseTimeoutId = null;
+    }
+
+    star.classList.remove("morse-active", "morse-off");
+}
+
+
+function onCountdownMusicPlaying() {
+    countdownMusicPlayPending = false;
+    countdownMusicNeedsGesture = false;
+}
+
+function onBigbangMusicPlaying() {
+    bigbangMusicPlayPending = false;
+    bigbangMusicNeedsGesture = false;
+    scheduleBigbangMusicFade();
+}
+
+function scheduleBigbangMusicFade() {
+    if (!bigbangMusic.paused && bigbangMusicFadeFrame === null) {
+        bigbangMusicFadeFrame = requestAnimationFrame(updateBigbangMusicFade);
+    }
+}
+
+function retryAudioPlayback() {
+    if (releaseStarted) {
+        if (bigbangMusicNeedsGesture) {
+            startBigbangMusic();
+        }
+        return;
+    }
+
+    if (countdownMusicNeedsGesture) {
+        startCountdownMusic();
+    }
+}
+
+function startCountdownMusic() {
+    if (releaseStarted || !countdownMusic.paused || countdownMusicPlayPending) return;
+
+    countdownMusic.volume = COUNTDOWN_MUSIC_VOLUME;
+    countdownMusicPlayPending = true;
+
+    const playback = countdownMusic.play();
+
+    if (playback !== undefined) {
+        playback.catch(error => {
+            countdownMusicPlayPending = false;
+            countdownMusicNeedsGesture = true;
+            console.warn(
+                "Impossibile avviare loop.mp3 in automatico. Tocca o premi un tasto per riprovare.",
+                error
+            );
+        });
+    }
+}
+
+function startBigbangMusic() {
+    if (
+        !releaseStarted ||
+        !bigbangMusicShouldPlay ||
+        !bigbangMusic.paused ||
+        bigbangMusicPlayPending
+    ) return;
+
+    bigbangMusic.volume = 1;
+    bigbangMusicPlayPending = true;
+
+    const playback = bigbangMusic.play();
+
+    if (playback !== undefined) {
+        playback.catch(error => {
+            bigbangMusicPlayPending = false;
+            if (!bigbangMusicShouldPlay) return;
+
+            bigbangMusicNeedsGesture = true;
+            console.warn(
+                "Impossibile avviare BANGBANG.mp3 in automatico. Tocca o premi un tasto per riprovare.",
+                error
+            );
+        });
+    }
+}
+
+function fadeOutCountdownMusic() {
+    if (countdownMusic.paused) return;
+
+    const startVolume = countdownMusic.volume;
+    const fadeStart = performance.now();
+
+    function updateFade(now) {
+        const progress = Math.min(
+            (now - fadeStart) / COUNTDOWN_MUSIC_FADE_DURATION,
+            1
+        );
+
+        countdownMusic.volume = startVolume * (1 - progress);
+
+        if (progress < 1) {
+            requestAnimationFrame(updateFade);
+            return;
+        }
+
+        countdownMusic.pause();
+        countdownMusic.currentTime = 0;
+        countdownMusic.volume = COUNTDOWN_MUSIC_VOLUME;
+    }
+
+    requestAnimationFrame(updateFade);
+}
+
+function updateBigbangMusicFade() {
+    bigbangMusicFadeFrame = null;
+    if (bigbangMusic.paused) return;
+
+    const duration = bigbangMusic.duration;
+    if (!Number.isFinite(duration) || duration <= 0) return;
+
+    const fadeDuration = Math.min(
+        BIGBANG_MUSIC_FADE_DURATION / 1000,
+        duration
+    );
+    const remaining = duration - bigbangMusic.currentTime;
+
+    if (remaining <= fadeDuration) {
+        bigbangMusic.volume = Math.max(0, Math.min(1, remaining / fadeDuration));
+    }
+
+    if (remaining > 0) {
+        bigbangMusicFadeFrame = requestAnimationFrame(updateBigbangMusicFade);
+    }
+}
+
+countdownMusic.addEventListener("playing", onCountdownMusicPlaying);
+bigbangMusic.addEventListener("playing", onBigbangMusicPlaying);
+bigbangMusic.addEventListener("loadedmetadata", scheduleBigbangMusicFade);
+document.addEventListener("pointerdown", retryAudioPlayback);
+document.addEventListener("keydown", retryAudioPlayback);
+
+
+/* ===================================
+   COUNTDOWN
+=================================== */
+
+function update() {
+
+    if (releaseStarted) return;
+
+    const now = new Date();
+
+    const remaining =
+        RELEASE_DATE.getTime() - now.getTime();
+
+
+    // RILASCIO
+    if (remaining <= 0) {
+
+        startRelease();
+
+        return;
+    }
+
+
+    // COUNTDOWN
+    const totalSeconds = Math.floor(remaining / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+
+    const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+    );
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+
+    daysEl.textContent =
+        String(days).padStart(2, "0");
+
+    hoursEl.textContent =
+        String(hours).padStart(2, "0");
+
+    minutesEl.textContent =
+        String(minutes).padStart(2, "0");
+
+    secondsEl.textContent =
+        String(seconds).padStart(2, "0");
+
+
+    // PROGRESSO TEMPORALE
+    const totalDuration =
+        RELEASE_DATE.getTime() - START_DATE.getTime();
+
+    const elapsed =
+        now.getTime() - START_DATE.getTime();
+
+    const progress = Math.max(
+        0,
+        Math.min(1, elapsed / totalDuration)
+    );
+
+
+    // CRESCITA GIORNALIERA
+    const dayLength = 86400000;
+
+    const durationDays = Math.max(
+        1,
+        Math.ceil(totalDuration / dayLength)
+    );
+
+    const elapsedDays = Math.max(
+        0,
+        elapsed / dayLength
+    );
+
+    const completedDays = Math.min(
+        durationDays,
+        Math.floor(elapsedDays)
+    );
+
+    const dayProgress = Math.min(
+        1,
+        elapsedDays - completedDays
+    );
+
+    const dailyGrowth = 2.8 / durationDays;
+
+    const scale =
+        1 +
+        completedDays * dailyGrowth +
+        dayProgress * dailyGrowth * .25;
+
+
+    // DIMENSIONE DELLA STELLA
+    starContainer.style.transform =
+        `translate(-50%, -50%) scale(${scale})`;
+
+
+    // LUMINOSITÀ
+    if (!star.classList.contains("last-day-transition") &&
+        !star.classList.contains("last-day-unstable")) {
+        const brightness = 1 + progress * 5;
+
+        star.style.filter =
+            `brightness(${brightness})`;
+
+        // ALONE LUMINOSO
+        star.style.boxShadow = `
+            0 0 ${5 + progress * 30}px ${2 + progress * 12}px white,
+            0 0 ${15 + progress * 100}px ${5 + progress * 30}px rgba(255,255,255,.9),
+            0 0 ${40 + progress * 220}px ${12 + progress * 80}px rgba(255,255,255,.5),
+            0 0 ${90 + progress * 400}px ${25 + progress * 150}px rgba(255,255,255,.2)
+        `;
+    }
+
+}
+
+
+/* ===================================
+   STOP BACKGROUND ANIMATIONS
+=================================== */
+
+function stopBackgroundAnimations() {
+
+    // FERMA IL CANVAS
+    starsAnimationActive = false;
+
+    if (rafId !== null) {
+
+        cancelAnimationFrame(rafId);
+
+        rafId = null;
+
+    }
+
+}
+
+
+/* ===================================
+   START RELEASE
+=================================== */
+
+function startRelease() {
+
+    if (releaseStarted) return;
+
+    releaseStarted = true;
+
+    stopMorseSequence();
+    if (lastDayTimeoutId !== null) {
+        clearTimeout(lastDayTimeoutId);
+        lastDayTimeoutId = null;
+    }
+    star.classList.remove("last-day-transition", "last-day-unstable");
+    star.style.removeProperty("animation-delay");
+    fadeOutCountdownMusic();
+
+    // FERMA TUTTE LE ANIMAZIONI NON NECESSARIE
+    stopBackgroundAnimations();
+
+
+    // NASCONDE IL COUNTDOWN E AVVIA L'ESPLOSIONE
+    screen.classList.add("released");
+
+    screen.classList.add("show-video");
+
+
+    // AVVIA IL VIDEO
+    // NON RICARICARE IL FILE CON video.load()
+
+    bigbangMusicShouldPlay = true;
+    startBigbangMusic();
+
+    const playback = video.play();
+
+    if (playback !== undefined) {
+
+        playback.catch(error => {
+
+            console.error(
+                "Errore riproduzione video:",
+                error
+            );
+
+            showGalaxyBackground();
+
+        });
+
+    }
+
+}
+
+
+/* ===================================
+   SHOW ALBUM COVER
+=================================== */
+
+function showAlbumCover() {
+
+    if (coverShown) return;
+
+    coverShown = true;
+
+    // MOSTRA L'ALBUM SOPRA IL VIDEO ANCORA IN RIPRODUZIONE
+    screen.classList.add("show-cover");
+
+}
+
+function showGalaxyBackground() {
+
+    if (galaxyShown) return;
+
+    galaxyShown = true;
+
+    showAlbumCover();
+    video.pause();
+    bigbangMusicShouldPlay = false;
+    bigbangMusicNeedsGesture = false;
+    bigbangMusic.pause();
+
+    starsAnimationActive = true;
+    resizeCanvas();
+    drawStars();
+    document.body.classList.add("galaxy-background");
+
+}
+
+function replayVideo() {
+
+    galaxyShown = false;
+    stopBackgroundAnimations();
+    document.body.classList.remove("galaxy-background");
+    video.currentTime = 0;
+    bigbangMusic.currentTime = 0;
+    bigbangMusic.volume = 1;
+    bigbangMusicShouldPlay = true;
+    if (bigbangMusic.paused) {
+        startBigbangMusic();
+    }
+
+    const playback = video.play();
+
+    if (playback !== undefined) {
+        playback.catch(error => {
+            console.error("Errore durante il replay del video:", error);
+            showGalaxyBackground();
+        });
+    }
+
+}
+
+document.getElementById("replay-video").addEventListener("click", replayVideo);
+
+
+/* ===================================
+   VIDEO EVENTS
+=================================== */
+
+// IL VIDEO È TERMINATO
+video.addEventListener("ended", () => {
+
+    showGalaxyBackground();
+
+});
+
+bigbangMusic.addEventListener("ended", () => {
+    bigbangMusicShouldPlay = false;
+    bigbangMusicNeedsGesture = false;
+});
+
+// MOSTRA L'ALBUM A 13,71 SECONDI DALL'INIZIO DEL VIDEO
+video.addEventListener("timeupdate", () => {
+
+    if (video.currentTime >= ALBUM_REVEAL_TIME_SECONDS) {
+        showAlbumCover();
+    }
+
+});
+
+
+// ERRORE DI RIPRODUZIONE
+video.addEventListener("error", () => {
+
+    if (releaseStarted) {
+
+        console.error(
+            "Errore durante la riproduzione di bigbang-web.mp4:",
+            video.error
+        );
+
+        showGalaxyBackground();
+
+    }
+
+});
+
+
+/* ===================================
+   BACKGROUND STARS
+=================================== */
+
+function resizeCanvas() {
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        1.5
+    );
+
+    canvas.width =
+        window.innerWidth * dpr;
+
+    canvas.height =
+        window.innerHeight * dpr;
+
+    canvas.style.width =
+        window.innerWidth + "px";
+
+    canvas.style.height =
+        window.innerHeight + "px";
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+
+    createStars();
+
+}
+
+
+/* ===================================
+   CREATE STARS
+=================================== */
+
+function createStars() {
+
+    stars = [];
+
+    // LIMITE PER EVITARE DI SOVRACCARICARE IL PC
+    const amount = Math.min(
+        1200,
+        Math.floor(
+            (window.innerWidth * window.innerHeight) / 2500
+        )
+    );
+
+    for (let i = 0; i < amount; i++) {
+
+        stars.push({
+
+            x: Math.random() * window.innerWidth,
+
+            y: Math.random() * window.innerHeight,
+
+            radius: Math.random() * 1.1 + .15,
+
+            opacity: Math.random() * .5 + .08,
+
+            speed: Math.random() * .008 + .002,
+
+            phase: Math.random() * Math.PI * 2
+
+        });
+
+    }
+
+}
+
+
+/* ===================================
+   DRAW STARS
+=================================== */
+
+function drawStars() {
+
+    if (!starsAnimationActive) return;
+
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+
+    animationFrame++;
+
+
+    stars.forEach(s => {
+
+        const opacity =
+            s.opacity +
+            Math.sin(
+                animationFrame * s.speed + s.phase
+            ) * .12;
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            s.x,
+            s.y,
+            s.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(255,255,255,${Math.max(0, opacity)})`;
+
+        ctx.fill();
+
+    });
+
+
+    rafId = requestAnimationFrame(drawStars);
+
+}
+
+
+/* ===================================
+   AVVIO
+=================================== */
+
+// CREA IL CIELO
+resizeCanvas();
+
+window.addEventListener("resize", () => {
+
+    if (!starsAnimationActive) return;
+
+    resizeCanvas();
+
+});
+
+
+// AVVIA LE STELLE
+drawStars();
+
+// SINCRONIZZA IL LAMPEGGIO MORSE CON L'ORARIO ASSOLUTO
+updateMorseStar();
+
+
+// AGGIORNA IL COUNTDOWN
+update();
+
+if (!releaseStarted) {
+    startCountdownMusic();
+}
+
+// AGGIORNAMENTO OGNI SECONDO
+const countdownInterval = setInterval(() => {
+
+    if (releaseStarted) {
+
+        clearInterval(countdownInterval);
+
+        return;
+
+    }
+
+    update();
+
+}, 1000);
+
+
+</script>
 
 </body>
 </html>
